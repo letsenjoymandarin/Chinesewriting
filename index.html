@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
+<html lang="zh-Hant"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="kiln">
   <title>AP 中文寫作模擬練習與教學管理平台</title>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Shippori+Mincho:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -741,7 +740,7 @@
               📚 <span id="ui-btn-model">展開滿分範文與漢語拼音對照</span>
             </button>
             <label class="toggle-check">
-              <input type="checkbox" id="chk-show-pinyin" checked onchange="renderModelEssay()">
+              <input type="checkbox" id="chk-show-pinyin" checked="" onchange="renderModelEssay()">
               <span id="ui-label-show-pinyin">顯示漢語拼音</span>
             </label>
           </div>
@@ -919,11 +918,11 @@
             </div>
             <div class="field-group">
               <label class="field-label" for="edit-unit" id="ui-form-unit">CED 主題單元</label>
-              <input type="text" id="edit-unit" placeholder="Unit 5: Contemporary Life" required>
+              <input type="text" id="edit-unit" placeholder="Unit 5: Contemporary Life" required="">
             </div>
             <div class="field-group full-col">
               <label class="field-label" for="edit-title" id="ui-form-title">題目名稱</label>
-              <input type="text" id="edit-title" placeholder="例如：社區環保義工日" required>
+              <input type="text" id="edit-title" placeholder="例如：社區環保義工日" required="">
             </div>
 
             <!-- Story Fields: Direct Upload Single 4-panel image -->
@@ -966,7 +965,7 @@
 
             <div class="field-group full-col">
               <label class="field-label" for="edit-model" id="ui-form-model">滿分示範文章</label>
-              <textarea id="edit-model" rows="4" required placeholder="輸入滿分範文…"></textarea>
+              <textarea id="edit-model" rows="4" required="" placeholder="輸入滿分範文…"></textarea>
             </div>
             <div class="field-group full-col">
               <label class="field-label" for="edit-pinyin" id="ui-form-pinyin">漢語拼音標註</label>
@@ -1806,341 +1805,142 @@
     // 3. Built-In Question Bank (5 Story Narration + 5 Email Response)
     // =========================================================================
     // __BANK_BUILD_ID_START__
-    const BANK_BUILD_ID = 'build-20261206-v5';
+    const BANK_BUILD_ID = 'build-1796625254625';
     // __BANK_BUILD_ID_END__
 
     // __DEFAULT_BANK_START__
     const DEFAULT_BANK = [
-      // --- 5 STORY NARRATION SETS ---
-      {
-        id: 'story-1',
-        type: 'story',
-        unit: 'Unit 1: Families and Communities',
-        title: '端午節包粽子 (Making Zongzi for Dragon Boat Festival)',
-        theme: 'festival',
-        images: ['', '', '', ''],
-        modelEssay: `上個星期六是農曆五月初五端午節，也是我們家每年最熱鬧的日子。那天一早，媽媽就從市場買回了翠綠的粽葉、晶瑩的糯米、香菇和紅棗，準備在家裡包粽子。我從來沒有親手包過粽子，於是決定向經驗豐富的奶奶拜師學藝。
-
-一開始，我看著奶奶熟練地把兩片粽葉折成漏斗狀，填入糯米和餡料，再用棉線緊緊綁好，心想這一定很簡單。可是輪到我動手時，情況卻完全不同。我不是把米撒得滿桌都是，就是綁得太鬆，粽子還沒下鍋就散開了。看著桌上歪七扭八的粽子，我感到有點挫折，甚至想放棄。
-
-幸好奶奶沒有笑我，她耐心地握著我的手，一步一步教我怎麼控制力道、怎麼把葉子的邊角折緊。經過幾次反覆練習後，我終於成功包出了一個形狀飽滿的三角形粽子！接著我和爸爸、媽媽一起分工合作，不到一個小時，廚房裡就堆起了一座小山似的粽子。
-
-傍晚時分，熱騰騰的粽子終於出鍋了，清新的竹葉香氣飄滿了整個屋子。全家人圍坐在餐桌旁，一邊品嚐自己親手包的粽子，一邊聽爺爺講述屈原的故事。這次經歷不僅讓我學會了一項傳統手藝，更讓我深刻體會到家人團聚的溫暖與中華文化傳承的意義。`,
-        pinyin: `Shàng ge xīngqīliù shì nónglì wǔyuè chūwǔ Duānwǔjié, yě shì wǒmen jiā měinián zuì rènào de rìzi. Nà tiān yìzǎo, māma jiù cóng shìchǎng mǎihuí le cuìlǜ de zòngyè, jīngyíng de nuòmǐ, xiānggū hé hóngzǎo, zhǔnbèi zài jiālǐ bāo zòngzi. Wǒ cónglái méiyǒu qīnshǒu bāo guo zòngzi, yúshì juédìng xiàng jīngyàn fēngfù de nǎinai bàishī xuéyì.
-
-Yìkāishǐ, wǒ kànzhe nǎinai shúliàn de bǎ liǎng piàn zòngyè zhé chéng lòudǒu zhuàng, tiánrù nuòmǐ hé xiànliào, zài yòng miánxiàn jǐnjǐn bǎnghǎo, xīnxiǎng zhè yídìng hěn jiǎndān. Kěshì lúndào wǒ dòngshǒu shí, qíngkuàng què wánquán bùtóng. Wǒ búshì bǎ mǐ sǎ de mǎnzhuō dōu shì, jiùshì bǎng de tài sōng, zòngzi hái méi xiàguō jiù sànkāi le. Kànzhe zhuōshàng wāiwāi niǔniǔ de zòngzi, wǒ gǎndào yǒudiǎn cuòzhé, shènzhì xiǎng fàngqì.
-
-Xìnghǎo nǎinai méiyǒu xiào wǒ, tā nàixīn de wòzhe wǒ de shǒu, yíbù yíbù jiāo wǒ zěnme kòngzhì lìdào, zěnme bǎ yèzi de biānjiǎo zhéjǐn. Jīngguò jǐ cì fǎnfù liànxí hòu, wǒ zhōngyú chénggōng bāochū le yí ge xíngzhuàng bǎomǎn de sānjiǎoxíng zòngzi! Jiēzhe wǒ hé bàba, māma yìqǐ fēngōng hézuò, búdào yí ge xiǎoshí, chúfáng lǐ jiù duīqǐ le yí zuò xiǎoshān sìde zòngzi.
-
-Bàngwǎn shífēn, rèténgténg de zòngzi zhōngyú chūguō le, qīngxīn de zhúyè xiāngqì piāomǎn le zhěnggè wūzi. Quánjiārén wéizuò zài cānzhuō páng, yìbiān pǐncháng zìjǐ qīnshǒu bāo de zòngzi, yìbiān tīng yéye jiǎngshù Qū Yuán de gùshi. Zhè cì jīnglì bùjǐn ràng wǒ xuéhuì le yí xiàng chuántǒng shǒuyì, gèng ràng wǒ shēnkè tǐhuì dào jiārén tuánjù de wēnnuǎn yǔ Zhōnghuá wénhuà chuánchéng de yìyì.`
-      },
-      {
-        id: 'story-2',
-        type: 'story',
-        unit: 'Unit 6: Global Contexts',
-        title: '社區公園環保義工日 (Community Park Cleanup Day)',
-        theme: 'eco',
-        images: ['', '', '', ''],
-        modelEssay: `上個週末，天氣晴朗，微風輕拂。高中生李明和同學小華報名參加了社區環保協會舉辦的「綠色公園義工日」活動。清晨八點，他們拿著手套和夾子走進社區公園，卻驚訝地發現草地上到處都是塑膠瓶、飲料罐和廢棄的紙張，原本美麗的公園顯得十分凌亂。
-
-面對滿地的垃圾，李明和小華沒有猶豫，立刻開始分工清理。首先，他們把草坪和步道上的垃圾仔細撿起來，並嚴格按照「可回收物」、「廚餘」和「一般垃圾」進行分類，分別放進不同顏色的環保袋裡。雖然太陽漸漸升高，兩人都流了不少汗，但想到能讓環境變得更好，他們一點也不覺得累。
-
-清理完垃圾後，下午他們又加入了一個植樹小組。在園藝師傅的指導下，大家一起挖土、種下小樹苗並細心澆水。小華還開心地說，幾年後這些樹苗長大成蔭，大家就可以在樹下乘涼聊天了。
-
-活動結束時，原本雜亂的公園已經煥然一新，不僅路面一塵不染，還多了幾棵充滿生機的小樹。路過的居民紛紛向義工們豎起大拇指。這次活動讓李明深刻明白，保護環境不能只靠口號，只要每個人都願意付諸行動，社區就會變得更加美好。`,
-        pinyin: `Shàng ge zhōumò, tiānqì qínglǎng, wēifēng qīngfú. Gāozhōngshēng Lǐ Míng hé tóngxué Xiǎohuá bàomíng cānjiā le shèqū huánbǎo xiéhuì jǔbàn de "Lǜsè Gōngyuán Yìgōng Rì" huódòng. Qīngchén bādiǎn, tāmen názhe shǒutào hé jiāzi zǒujìn shèqū gōngyuán, què jīngyà de fāxiàn cǎodì shàng dàochù dōu shì sùjiāopíng, yǐnliàoguàn hé fèiqì de zhǐzhāng, yuánběn měilì de gōngyuán xiǎnde shífēn língluàn.
-
-Miànduì mǎndì de lèsè, Lǐ Míng hé Xiǎohuá méiyǒu yóuyù, lìkè kāishǐ fēngōng qīnglǐ. Shǒuxiān, tāmen bǎ cǎopíng hé bùdào shàng de lèsè zǐxì jiǎn qǐlái, bìng yángé ànzhào "kě huíshōu wù", "chúyú" hé "yìbān lèsè" jìnxíng fēnlèi, fēnbié fàngjìn bùtóng yánsè de huánbǎo dài lǐ. Suīrán tàiyáng jiànjiàn shēnggāo, liǎng rén dōu liú le bùshǎo hàn, dàn xiǎngdào néng ràng huánjìng biànde gèng hǎo, tāmen yìdiǎn yě bù juéde lèi.
-
-Qīnglǐ wán lèsè hòu, xiàwǔ tāmen yòu jiārù le yí ge zhíshù xiǎozǔ. Zài yuányì shīfu de zhǐdǎo xià, dàjiā yìqǐ wātǔ, zhòngxià xiǎo shùmiáo bìng xìxīn jiāoshuǐ. Xiǎohuá hái kāixīn de shuō, jǐ nián hòu zhèxiē shùmiáo zhǎngdà chéngyīn, dàjiā jiù kěyǐ zài shùxià chéngliáng liáotiān le.
-
-Huódòng jiéshù shí, yuánběn záluàn de gōngyuán yǐjīng huànrán yìxīn, bùjǐn lùmiàn yìchén bùrǎn, hái duō le jǐ kē chōngmǎn shēngjī de xiǎoshù. Lùguò de jūmín fēnfēn xiàng yìgōngmen shùqǐ dàmǔzhǐ. Zhè cì huódòng ràng Lǐ Míng shēnkè míngbái, bǎohù huánjìng bùnéng zhǐ kào kǒuhào, zhǐyào měi ge rén dōu yuànyì fùzhū xíngdòng, shèqū jiù huì biànde gèngjiā měihǎo.`
-      },
-      {
-        id: 'story-3',
-        type: 'story',
-        unit: 'Unit 4: Science and Technology',
-        title: '教爺爺使用智慧型手機 (Teaching Grandpa to Use a Smartphone)',
-        theme: 'tech',
-        images: ['', '', '', ''],
-        modelEssay: `近年來智慧型手機普及，但住在鄉下的張爺爺卻一直只用傳統按鍵手機。今年暑假，孫女小美特別帶著一部新買的智慧型手機回鄉下看望爺爺，希望能教會他使用現代科技，拉近祖孫之間的距離。
-
-剛開始學習時，爺爺對著平滑的螢幕顯得有些手足無措。他不知道該怎麼滑動畫面，字體對他來說也太小，常常不小心點錯按鈕，螢幕突然跳出陌生的頁面。爺爺急得直搖頭，嘆氣說自己年紀大了，學不會這些年輕人的新玩意兒。
-
-看到爺爺有點灰心，小美立刻安慰他，並想出了一個好辦法。她先把手機的字體調到最大，再把常用的「視訊通話」和「天氣預報」圖示移到桌面最顯眼的地方，還在一張小卡片上畫下操作步驟。接著，小美牽著爺爺的手，陪著他一次又一次地練習撥打視訊電話和傳送語音訊息。
-
-到了晚上，爺爺已經能夠熟練地打開視訊軟體了。當螢幕裡出現遠在國外工作的兒子一家人的笑臉時，爺爺高興得合不攏嘴，連聲稱讚科技真神奇。透過這次溫馨的互動，小美不僅讓爺爺體會到科技帶來的便利，更用耐心與關愛縮短了世代之間的距離。`,
-        pinyin: `Jìnniánlái zhìhuìxíng shǒujī pǔjí, dàn zhù zài xiāngxià de Zhāng yéye què yìzhí zhǐ yòng chuántǒng ànjiàn shǒujī. Jīnnián shǔjià, sūnnǚ Xiǎoměi tèbié dàizhe yí bù xīn mǎi de zhìhuìxíng shǒujī huí xiāngxià kànwàng yéye, xīwàng néng jiāohuì tā shǐyòng xiàndài kējì, lājìn zǔsūn zhījiān de jùlí.
-
-Gāng kāishǐ xuéxí shí, yéye duìzhe pínghuá de yíngmù xiǎnde yǒuxiē shǒuzú wúcuò. Tā bù zhīdào gāi zěnme huádòng huàmiàn, zìtǐ duì tā láishuō yě tài xiǎo, chángcháng bù xiǎoxīn diǎncuò ànniǔ, yíngmù tūrán tiàochū mòshēng de yèmiàn. Yéye jí de zhí yáotóu, tànqì shuō zìjǐ niánjì dà le, xuébúhuì zhèxiē niánqīngrén de xīn wányìr.
-
-Kàndào yéye yǒudiǎn huīxīn, Xiǎoměi lìkè ānwèi tā, bìng xiǎngchū le yí ge hǎo bànfǎ. Tā xiān bǎ shǒujī de zìtǐ tiáo dào zuìdà, zài bǎ chángyòng de "shìxùn tōnghuà" hé "tiānqì yùbào" túshì yí dào zhuōmiàn zuì xiǎnyǎn de dìfang, hái zài yì zhāng xiǎo kǎpiàn shàng huàxià cāozuò bùzhòu. Jiēzhe, Xiǎoměi qiānzhe yéye de shǒu, péizhe tā yícì yòu yícì de liànxí bōdǎ shìxùn diànhuà hé chuánsòng yǔyīn xùnxī.
-
-Dào le wǎnshàng, yéye yǐjīng nénggòu shúliàn de dǎkāi shìxùn ruǎntǐ le. Dāng yíngmù lǐ chūxiàn yuǎn zài guówài gōngzuò de érzi yìjiārén de xiàoliǎn shí, yéye gāoxìng de hébùlǒngzuǐ, liánshēng chēngzàn kējì zhēn shénqí. Tòuguò zhè cì wēnxīn de hùdòng, Xiǎoměi bùjǐn ràng yéye tǐhuì dào kējì dàilái de biànlì, gèng yòng nàixīn yǔ guān'ài suōduǎn le shìdài zhījiān de jùlí.`
-      },
-      {
-        id: 'story-4',
-        type: 'story',
-        unit: 'Unit 5: Contemporary Life',
-        title: '旅途中遺失背包 (Losing a Backpack While Traveling)',
-        theme: 'lost',
-        images: ['', '', '', ''],
-        modelEssay: `去年春假，大學生陳文浩獨自搭高鐵前往古城旅遊。一下車，車站裡人山人海，他急著確認轉乘公車的資訊，坐在候車室的長椅上休息了一下，隨後便拖著行李箱匆匆走出了車站。
-
-直到站在街道的指示牌前準備買門票時，文浩一摸肩膀，才猛然發現自己的後背包不見了！裡面不僅裝著錢包、證件和相機，還有回程的車票。那一刻他心急如焚，額頭冒出冷汗，趕緊沿著原路跑回車站尋找，卻怎麼也找不到。
-
-就在文浩不知所措的時候，他看到車站大廳的服務台，於是立刻跑過去向工作人員求助。服務人員聽完他的描述後，先安撫他的情緒，並協助調閱失物招領系統的登記紀錄。幸運的是，不到十分鐘，工作人員就告訴他，剛才有一位好心的清潔阿姨在候車椅下撿到了一個一模一樣的背包。
-
-核對完證件後，文浩順利領回了失而復得的背包，裡面的東西一樣也沒有少。他連聲向工作人員和那位熱心的阿姨道謝，心情也從焦急轉為滿滿的感動。這段小插曲不但沒有毀掉他的假期，反而讓他深深感受到陌生人的溫暖與助人為樂的美德。`,
-        pinyin: `Qùnián chūnjià, dàxuéshēng Chén Wénhào dúzì dā gāotiě qiánwǎng gǔchéng lǚyóu. Yí xiàchē, chēzhàn lǐ rénshān rénhǎi, tā jízhe quèrèn zhuǎnchéng gōngchē de zīxùn, zuò zài hòuchēshì de chángyǐ shàng xiūxi le yíxià, suíhòu biàn tuōzhe xínglixiāng cōngcōng zǒuchū le chēzhàn.
-
-Zhídào zhàn zài jiēdào de zhǐshìpái qián zhǔnbèi mǎi ménpiào shí, Wénhào yì mō jiānbǎng, cái měngrán fāxiàn zìjǐ de hòubēibāo bújiàn le! Lǐmiàn bùjǐn zhuāngzhe qiánbāo, zhèngjiàn hé xiàngjī, hái yǒu huíchéng de chēpiào. Nà yí kè tā xīnjí rúfén, étóu màochū lěnghàn, gǎnjǐn yánzhe yuánlù pǎohuí chēzhàn xúnzhǎo, què zěnme yě zhǎobúdào.
-
-Jiù zài Wénhào bùzhī suǒcuò de shíhou, tā kàndào chēzhàn dàtīng de fúwùtái, yúshì lìkè pǎo guòqù xiàng gōngzuò rényuán qiúzhù. Fúwù rényuán tīngwán tā de miáoshù hòu, xiān ānfǔ tā de qíngxù, bìng xiézhù tiàoyuè shīwù zhāolǐng xìtǒng de dēngjì jìlù. Xìngyùn de shì, búdào shí fēnzhōng, gōngzuò rényuán jiù gàosu tā, gāngcái yǒu yí wèi hǎoxīn de qīngjié āyí zài hòuchēyǐ xià jiǎndào le yí ge yìmó yíyàng de bēibāo.
-
-Héduì wán zhèngjiàn hòu, Wénhào shùnlì lǐnghuí le shī'ér fùdé de bēibāo, lǐmiàn de dōngxi yíyàng yě méiyǒu shǎo. Tā liánshēng xiàng gōngzuò rényuán hé nà wèi rèxīn de āyí dàoxiè, xīnqíng yě cóng jiāojí zhuǎnwéi mǎnmǎn de gǎndòng. Zhè duàn xiǎo chāqǔ búdàn méiyǒu huǐdiào tā de jiàqī, fǎn'ér ràng tā shēnshēn gǎnshòu dào mòshēngrén de wēnnuǎn yǔ zhùrén wéilè de měidé.`
-      },
-      {
-        id: 'story-5',
-        type: 'story',
-        unit: 'Unit 3: Art and Creativity',
-        title: '古鎮茶館的文化體驗 (Cultural Experience at an Old-Town Teahouse)',
-        theme: 'tea',
-        images: ['', '', '', ''],
-        modelEssay: `這個週末，交換學生大衛和中國朋友林曉一起造訪了一座歷史悠久的水鄉古鎮。走進古色古香的木造茶館時，大衛立刻被桌面上精緻的紫砂茶壺和牆上懸掛的山水畫深深吸引。這是他第一次近距離接觸傳統的中國茶藝。
-
-茶藝師傅微笑著邀請他們入座，並示範了溫壺、投茶、沖泡與奉茶的過程。只見清澈的熱水注入茶壺，淡淡的龍井茶香立刻隨著熱氣瀰漫開來。大衛小心翼翼地端起小巧的茶杯，先聞其香，再細細品嚐一口，原本微苦的茶湯在口中竟化作了清甜的回甘，讓他讚嘆不已。
-
-喝完茶後，古鎮裡的老師傅還邀請大衛體驗中國書法。老師傅遞給他一支毛筆，教他如何在宣紙上寫下「和」與「靜」兩個漢字。雖然一開始大衛手有些抖，墨汁也濃淡不均，但在曉曉的鼓勵下，他慢慢靜下心來，終於完成了一幅像模像樣的書法作品。
-
-夕陽西下時，他們坐在茶館的窗邊，看著小橋流水的美景再次舉杯品茶。大衛開心地表示，這趟茶館之旅讓他真正體會到「慢生活」的哲學與中華藝術追求和諧的意境，這將成為他留學生活中最珍貴的回憶。`,
-        pinyin: `Zhège zhōumò, jiāohuàn xuésheng Dàwèi hé Zhōngguó péngyou Lín Xiǎo yìqǐ zàofǎng le yí zuò lìshǐ yōujiǔ de shuǐxiāng gǔzhèn. Zǒujìn gǔsè gǔxiāng de mùzào cháguǎn shí, Dàwèi lìkè bèi zhuōmiàn shàng jīngzhì de zǐshā cháhú hé qiángshàng xuánguà de shānshuǐhuà shēnshēn xīyǐn. Zhè shì tā dì yī cì jìn jùlí jiēchù chuántǒng de Zhōngguó cháyì.
-
-Cháyì shīfu wēixiào zhe yāoqǐng tāmen rùzuò, bìng shìfàn le wēnhú, tóuchá, chōngpào yǔ fèngchá de guòchéng. Zhǐjiàn qīngchè de rèshuǐ zhùrù cháhú, dàndàn de Lóngjǐng cháxiāng lìkè suízhe rèqì mímàn kāilái. Dàwèi xiǎoxīn yìyì de duānqǐ xiǎoqiǎo de chábēi, xiān wén qí xiāng, zài xìxì pǐncháng yì kǒu, yuánběn wēikǔ de chátāng zài kǒuzhōng jìng huàzuò le qīngtián de huígān, ràng tā zàntàn bùyǐ.
-
-Hēwán chá hòu, gǔzhèn lǐ de lǎo shīfu hái yāoqǐng Dàwèi tǐyàn Zhōngguó shūfǎ. Lǎo shīfu dìgěi tā yì zhī máobǐ, jiāo tā rúhé zài xuānzhǐ shàng xiěxià "Hé" yǔ "Jìng" liǎng ge Hànzì. Suīrán yìkāishǐ Dàwèi shǒu yǒuxiē dǒu, mòzhī yě nóngdàn bùjūn, dàn zài Xiǎoxiǎo de gǔlì xià, tā mànmàn jìngxià xīn lái, zhōngyú wánchéng le yì fú xiàngmú xiàngyàng de shūfǎ zuòpǐn.
-
-Xīyáng xīxià shí, tāmen zuò zài cháguǎn de chuāngbiān, kànzhe xiǎoqiáo liúshuǐ de měijǐng zàicì jǔbēi pǐnchá. Dàwèi kāixīn de biǎoshì, zhè tàng cháguǎn zhī lǚ ràng tā zhēnzhèng tǐhuì dào "màn shēnghuó" de zhéxué yǔ Zhōnghuá yìshù zhuīqiú héxié de yìjìng, zhè jiāng chéngwéi tā liúxué shēnghuó zhōng zuì zhēnguì de huíyì.`
-      },
-
-      // --- 5 EMAIL RESPONSE PROMPTS (Each has 2 explicit questions) ---
-      {
-        id: 'email-1',
-        type: 'email',
-        unit: 'Unit 2: Language and Culture',
-        title: '學校新增外語課程建議 (School Foreign Language Course Proposal)',
-        from: '劉校長 (Principal Liu)',
-        subject: '關於學校下學年新增語言課程的調查',
-        body: `中文班的各位同學：
-
-現在很多人都能說兩種或者更多的語言。我們學校現在已經有中文和西班牙語的課程。為了滿足學生們的學習需求，我們打算在下學年開設更多的語言課程。
-
-請問：
-1. 你希望我們學校新增加哪種語言課程？為什麼？
-2. 另外，你認為學習多種語言對學生有什麼好處？
-
-期待你們的寶貴意見，謝謝！
-
-劉校長`,
-        modelEssay: `尊敬的劉校長：
-
-您好！我是中文班的學生王明。非常感謝您願意傾聽學生們的心聲，徵詢我們對於新開設語言課程的建議。
-
-針對您的問題，我希望學校能考慮新增加「日語」課程。首先，日本文化在青少年當中非常受歡迎，許多同學對動漫、美食以及日本傳統文化都有濃厚的興趣，因此選修人數一定會很踴躍。其次，日語與中文有許多相通的漢字，這對已經學過中文的同學來說，不僅能產生親切感，學習起來也會更加事半功倍。
-
-此外，我認為學習多種語言對學生的成長有極大的好處。語言是認識不同文化的鑰匙，透過學習外語，我們能夠開闊國際視野，學會以更包容和尊重的態度看待多元世界。同時，研究也顯示掌握多種語言能訓練大腦的靈活度，提升解決問題的能力，對我們未來的升學與職業發展都非常有幫助。
-
-再次感謝校長對語言教育的重視，希望我的建議能為學校帶來參考價值。
-
-敬祝
-校務昌隆！
-
-學生 王明 敬上`,
-        pinyin: `Zūnjìng de Liú Xiàozhǎng:
-
-Nín hǎo! Wǒ shì Zhōngwén bān de xuésheng Wáng Míng. Fēicháng gǎnxiè nín yuànyì qīngtīng xuéshengmen de xīnshēng, zhēngxún wǒmen duìyú xīn kāishè yǔyán kèchéng de jiànyì.
-
-Zhēnduì nín de wèntí, wǒ xīwàng xuéxiào néng kǎolǜ xīn zēngjiā "Rìyǔ" kèchéng. Shǒuxiān, Rìběn wénhuà zài qīngshàonián dāngzhōng fēicháng shòu huānyíng, xǔduō tóngxué duì dòngmàn, měishí yǐjí Rìběn chuántǒng wénhuà dōu yǒu nónghòu de xìngqù, yīncǐ xuǎnxiū rénshù yídìng huì hěn yǒngyuè. Qícì, Rìyǔ yǔ Zhōngwén yǒu xǔduō xiāngtōng de Hànzì, zhè duì yǐjīng xuéguo Zhōngwén de tóngxué láishuō, bùjǐn néng chǎnshēng qīnqiègǎn, xuéxí qǐlái yě huì gèngjiā shìbàn gōngbèi.
-
-Cǐwài, wǒ rènwéi xuéxí duōzhǒng yǔyán duì xuésheng de chéngzhǎng yǒu jídà de hǎochu. Yǔyán shì rènshi bùtóng wénhuà de yàoshi, tòuguò xuéxí wàiyǔ, wǒmen nénggòu kāikuò guójì shìyě, xuéhuì yǐ gèng bāoróng hé zūnzhòng de tàidu kàndài duōyuán shìjiè. Tóngshí, yánjiū yě xiǎnshì zhǎngwò duōzhǒng yǔyán néng xùnliàn dànǎo de línghuódù, tíshēng jiějué wèntí de nénglì, duì wǒmen wèilái de shēngxué yǔ zhíyè fāzhǎn dōu fēicháng yǒu bāngzhù.
-
-Zàicì gǎnxiè Xiàozhǎng duì yǔyán jiàoyù de zhòngshì, xīwàng wǒ de jiànyì néng wèi xuéxiào dàilái cānkǎo jiàzhí.
-
-Jìngzhù
-Xiàowù chānglóng!
-
-Xuésheng Wáng Míng jìngshàng`
-      },
-      {
-        id: 'email-2',
-        type: 'email',
-        unit: 'Unit 1: Families and Communities',
-        title: '春節文化週攤位籌備 (Lunar New Year Cultural Booth)',
-        from: '李雲 (Li Yun - 中文社社長)',
-        subject: '急件：下週社區春節文化攤位的活動點子',
-        body: `你好！
-
-下個週末我們中文社要在社區活動中心舉辦「春節文化體驗攤位」，希望能吸引不同文化背景的居民來參加。我目前還在規劃攤位的內容。
-
-想請教你兩個問題：
-1. 你建議我們在攤位上設計什麼樣的文化體驗活動或美食？為什麼這樣安排比較吸引人？
-2. 為了讓不熟悉中文的社區居民也能樂在其中，你覺得我們在宣傳或現場安排上還需要注意什麼？
-
-祝一切順利，盼覆！
-
-李雲`,
-        modelEssay: `李雲你好：
-
-收到你的來信我很開心！聽說我們中文社要參與社區的春節活動，我覺得這是一個推廣中華文化的好機會。
-
-關於攤位的設計，我建議可以結合「現場寫春聯」和「DIY 包餃子」兩個活動。首先，紅色的春聯在視覺上非常喜氣，能立刻吸引路過民眾的目光；讓大家親手拿起毛筆寫下「福」字或「春」字，還能把親手寫的作品帶回家做紀念，參與感十足。其次，美食最容易拉近人與人之間的距離，讓小朋友和家長一起體驗包餃子，不僅趣味性高，也能讓他們了解春節團圓的意義。
-
-至於如何讓不熟悉中文的居民也能輕鬆參與，我有兩個小建議。第一，現場所有的海報、活動說明和食材介紹，最好都採用中英雙語標示，並加上簡單的圖案說明。第二，我們可以安排幾位雙語流利的社員擔任引導志工，熱情地向居民解釋活動背後的文化故事，這樣就能避免語言隔閡帶來的距離感。
-
-希望這些點子對你有幫助！如果還需要人手佈置攤位，隨時告訴我，我很樂意幫忙！
-
-祝籌備順利！
-
-小華`,
-        pinyin: `Lǐ Yún nǐhǎo:
-
-Shōudào nǐ de láixìn wǒ hěn kāixīn! Tīngshuō wǒmen Zhōngwénshè yào cānyù shèqū de Chūnjié huódòng, wǒ juéde zhè shì yí ge tuīguǎng Zhōnghuá wénhuà de hǎo jīhuì.
-
-Guānyú tānwèi de shèjì, wǒ jiànyì kěyǐ jiéhé "xiànchǎng xiě chūnlián" hé "DIY bāo jiǎozi" liǎng ge huódòng. Shǒuxiān, hóngsè de chūnlián zài shìjué shàng fēicháng xǐqì, néng lìkè xīyǐn lùguò mínzhòng de mùguāng; ràng dàjiā qīnshǒu náqǐ máobǐ xiěxià "Fú" zì huò "Chūn" zì, hái néng bǎ qīnshǒu xiě de zuòpǐn dài huíjiā zuò jìniàn, cānyùgǎn shízú. Qícì, měishí zuì róngyì lājìn rén yǔ rén zhījiān de jùlí, ràng xiǎopéngyou hé jiāzhǎng yìqǐ tǐyàn bāo jiǎozi, bùjǐn qùwèixìng gāo, yě néng ràng tāmen liǎojiě Chūnjié tuányuán de yìyì.
-
-Zhìyú rúhé ràng bù shúxī Zhōngwén de jūmín yě néng qīngsōng cānyù, wǒ yǒu liǎng ge xiǎo jiànyì. Dì yī, xiànchǎng suǒyǒu de hǎibào, huódòng shuōmíng hé shícái jièshào, zuìhǎo dōu cǎiyòng Zhōng-Yīng shuāngyǔ biāoshì, bìng jiāshàng jiǎndān de tú'àn shuōmíng. Dì èr, wǒmen kěyǐ ānpái jǐ wèi shuāngyǔ liúlì de shèyuán dānrèn yǐndǎo zhìgōng, rèqíng de xiàng jūmín jiěshì huódòng bèihòu de wénhuà gùshi, zhèyàng jiù néng bìmiǎn yǔyán géhé dàilái de jùlígǎn.
-
-Xīwàng zhèxiē diǎnzi duì nǐ yǒu bāngzhù! Rúguǒ hái xūyào rénshǒu bùzhì tānwèi, suíshí gàosu wǒ, wǒ hěn lèyì bāngmáng!
-
-Zhù chóubèi shùnlì!
-
-Xiǎohuá`
-      },
-      {
-        id: 'email-3',
-        type: 'email',
-        unit: 'Unit 4: Science and Technology',
-        title: '高鐵環保與旅遊規劃 (High-Speed Rail & Eco Travel)',
-        from: '陳叔叔 (Uncle Chen)',
-        subject: '討論下個月去上海和杭州的交通方式',
-        body: `小玲：
-
-好久不見！聽說你下個月要和幾位大學同學一起從北京去上海和杭州旅遊。我知道現在年輕人有很多不同的交通選擇，例如搭飛機或者搭高鐵。
-
-我想問問你：
-1. 你們最後決定選擇哪一種交通工具？為什麼？
-2. 另外，你覺得現在高速鐵路的發展對人們的生活和環境帶來了哪些影響？
-
-有空的時候回覆我吧！
-
-陳叔叔`,
-        modelEssay: `陳叔叔：
-
-您好！好久不見，謝謝您的關心！我們最近確實正在積極規劃下個月的江南之旅。
-
-關於交通工具的選擇，我們最後決定搭乘「高鐵」前往上海和杭州。原因有兩個：第一，高鐵車站大多位於市中心，不像機場離市區那麼遠，也不需要提前兩個小時去辦理繁瑣的登機與安檢手續，整體算下來反而更節省時間。第二，高鐵的準點率非常高，座位寬敞舒適，沿途還能欣賞窗外變換的風景，非常適合幾個朋友一起聊天拍照。
-
-另外，我認為高鐵的快速發展對人們的生活與環境都帶來了深遠的正面影響。在生活方面，高鐵大幅縮短了城市之間的距離，促進了商業交流與旅遊業的繁榮，讓「一日生活圈」成為現實。在環境方面，高鐵主要使用電力驅動，與汽車和短程飛機相比，能顯著減少碳排放與能源消耗，是一種更加環保、低碳的綠色交通選擇。
-
-等我們旅行結束後，再把旅途中拍的照片分享給您看！祝您身體健康，工作順利！
-
-小玲 敬上`,
-        pinyin: `Chén Shūshu:
-
-Nín hǎo! Hǎojiǔ bújiàn, xièxie nín de guānxīn! Wǒmen zuìjìn quèshí zhèngzài jījí guīhuà xià ge yuè de Jiāngnán zhī lǚ.
-
-Guānyú jiāotōng gōngjù de xuǎnzé, wǒmen zuìhòu juédìng dāchéng "gāotiě" qiánwǎng Shànghǎi hé Hángzhōu. Yuányīn yǒu liǎng ge: dì yī, gāotiě chēzhàn dàduō wèiyú shìzhōngxīn, búxiàng jīchǎng lí shìqū nàme yuǎn, yě bù xūyào tíqián liǎng ge xiǎoshí qù bànlǐ fánsuǒ de dēngjī yǔ ānjiǎn shǒuxù, zhěngtǐ suàn xiàlái fǎn'ér gèng jiéshěng shíjiān. Dì èr, gāotiě de zhǔndiǎnlǜ fēicháng gāo, zuòwèi kuānchǎng shūshì, yántú hái néng xīnshǎng chuāngwài biànhuàn de fēngjǐng, fēicháng shìhé jǐ ge péngyou yìqǐ liáotiān pāizhào.
-
-Lìngwài, wǒ rènwéi gāotiě de kuàisù fāzhǎn duì rénmen de shēnghuó yǔ huánjìng dōu dàilái le shēnyuǎn de zhèngmiàn yǐngxiǎng. Zài shēnghuó fāngmiàn, gāotiě dàfú suōduǎn le chéngshì zhījiān de jùlí, cùjìn le shāngyè jiāoliú yǔ lǚyóuyè de fánróng, ràng "yírì shēnghuóquān" chéngwéi xiànshí. Zài huánjìng fāngmiàn, gāotiě zhǔyào shǐyòng diànlì qūdòng, yǔ qìchē hé duǎnchéng fēijī xiāngbǐ, néng xiǎnzhù jiǎnshǎo tàn páifàng yǔ néngyuán xiāohào, shì yì zhǒng gèngjiā huánbǎo, dītàn de lǜsè jiāotōng xuǎnzé.
-
-Děng wǒmen lǚxíng jiéshù hòu, zài bǎ lǚtú zhōng pāi de zhàopiàn fēnxiǎng gěi nín kàn! Zhù nín shēntǐ jiànkāng, gōngzuò shùnlì!
-
-Xiǎolíng jìngshàng`
-      },
-      {
-        id: 'email-4',
-        type: 'email',
-        unit: 'Unit 5: Contemporary Life',
-        title: '電子閱讀與紙本書籍探討 (E-Books vs. Print Books)',
-        from: '張老師 (Teacher Zhang)',
-        subject: '下週中文閱讀課討論主題預告',
-        body: `各位同學好：
-
-隨著數位科技越來越發達，現在許多人都習慣用平板電腦或手機看電子書，不過也有不少讀者依然偏愛傳統的紙本書。下星期的中文課，我們要針對這個主題進行小組討論。
-
-請你在課前先寫信告訴我你的想法：
-1. 你個人比較喜歡閱讀電子書還是紙本書？請說明兩個理由。
-2. 你認為圖書館或學校應該如何鼓勵現代青少年培養良好的閱讀習慣？
-
-請在本週五前回覆給我。
-
-張老師`,
-        modelEssay: `敬愛的張老師：
-
-您好！很期待下週中文課的閱讀主題討論，我先透過這封信與您分享我個人的看法。
-
-就我個人而言，雖然電子書攜帶方便，但我還是比較喜歡閱讀「紙本書」。理由主要有兩點：第一，閱讀紙本書時，我的眼睛比較不容易感到疲勞，而且沒有手機訊息或網路通知的干擾，能讓我更專心沉浸在書中的世界裡。第二，我很喜歡在紙頁上親手做筆記、畫重點，翻動書頁時的觸感與淡淡的紙張墨香，能帶給我一種獨特的儀式感與成就感。
-
-至於學校和圖書館該如何鼓勵青少年多閱讀，我認為可以從「豐富館藏」與「舉辦互動活動」兩方面著手。例如，圖書館可以定期採購貼近青少年興趣的跨領域書籍或雙語讀物；同時，學校也可以組織線上或實體的「讀書會」與「好書分享週」，讓同學們彼此推薦喜歡的書，把孤單的閱讀變成有趣的社交活動。
-
-以上是我對這個主題的思考，希望對下週的課堂討論有所幫助！敬祝教安！
-
-學生 志強 敬上`,
-        pinyin: `Jìng'ài de Zhāng Lǎoshī:
-
-Nín hǎo! Hěn qīdài xiàzhōu Zhōngwén kè de yuèdú zhǔtí tǎolùn, wǒ xiān tòuguò zhè fēng xìn yǔ nín fēnxiǎng wǒ gèrén de kànfǎ.
-
-Jiù wǒ gèrén éryán, suīrán diànzǐshū xiédài fāngbiàn, dàn wǒ háishì bǐjiào xǐhuan yuèdú "zhǐběnshū". Lǐyóu zhǔyào yǒu liǎng diǎn: dì yī, yuèdú zhǐběnshū shí, wǒ de yǎnjing bǐjiào bù róngyì gǎndào píláo, érqiě méiyǒu shǒujī xùnxī huò wǎnglù tōngzhī de gānrǎo, néng ràng wǒ gèng zhuānxīn chénjìn zài shūzhōng de shìjiè lǐ. Dì èr, wǒ hěn xǐhuan zài zhǐyè shàng qīnshǒu zuò bǐjì, huà zhòngdiǎn, fāndòng shūyè shí de chùgǎn yǔ dàndàn de zhǐzhāng mòxiāng, néng dàigěi wǒ yì zhǒng dútè de yíshìgǎn yǔ chéngjiùgǎn.
-
-Zhìyú xuéxiào hé túshūguǎn gāi rúhé gǔlì qīngshàonián duō yuèdú, wǒ rènwéi kěyǐ cóng "fēngfù guǎncáng" yǔ "jǔbàn hùdòng huódòng" liǎng fāngmiàn zhuóshǒu. Lìrú, túshūguǎn kěyǐ dìngqī cǎigòu tiējìn qīngshàonián xìngqù de kuàlǐngyù shūjí huò shuāngyǔ dúwù; tóngshí, xuéxiào yě kěyǐ zǔzhī xiànshàng huò shítǐ de "dúshūhuì" yǔ "hǎoshū fēnxiǎng zhōu", ràng tóngxuémen bǐcǐ tuījiàn xǐhuan de shū, bǎ gūdān de yuèdú biànchéng yǒuqù de shèjiāo huódòng.
-
-Yǐshàng shì wǒ duì zhège zhǔtí de sīkǎo, xīwàng duì xiàzhōu de kètáng tǎolùn yǒu suǒ bāngzhù! Jìngzhù jiào'ān!
-
-Xuésheng Zhìqiáng jìngshàng`
-      },
-      {
-        id: 'email-5',
-        type: 'email',
-        unit: 'Unit 6: Global Contexts',
-        title: '社區減塑與永續生活建議 (Community Plastic Reduction)',
-        from: '社區委員會王主任 (Director Wang)',
-        subject: '邀請青年代表對「社區減塑行動」提出建議',
-        body: `各位社區青年朋友：
-
-為了減少塑膠垃圾對地球環境的污染，我們社區委員會下個月打算推動「社區減塑生活月」。我們非常重視年輕一代的創意和行動力。
-
-想請教你的意見：
-1. 在日常生活中，你覺得大家可以用哪些具體的方法來減少使用一次性的塑膠製品？
-2. 如果要讓更多社區居民願意長期配合，委員會應該採取什麼措施來鼓勵大家？
-
-非常感謝你的參與！
-
-王主任`,
-        modelEssay: `尊敬的王主任：
-
-您好！非常高興看到社區委員會推動「社區減塑生活月」，身為社區的一份子，我也希望能為環境保護盡一份心力。
-
-針對第一個問題，我認為居民可以從購物與外食兩個日常習慣做起。比如說，出門買菜或逛街時自備環保帆布袋，拒絕過度包裝的商品；在購買飲料或外帶餐點時，隨身攜帶可重複使用的保溫杯和環保餐盒。這些小舉動雖然看似微不足道，但只要每天堅持，就能大幅減少一次性塑膠袋與免洗餐具的浪費。
-
-至於如何鼓勵居民長期配合，我建議委員會可以採取「獎勵制度」與「社區宣導」雙管齊下的策略。一方面，可以和社區周邊的超市或早餐店合作，凡是自備環保杯袋的居民都能累積點數換取小禮物或折價券，讓減塑變得更有動力；另一方面，也能在週末舉辦環保二手市集或回收手作坊，用寓教於樂的方式讓大家在生活中自然養成減塑習慣。
-
-希望這些建議能為活動提供幫助！如果有需要青年志工協助宣導，我非常樂意報名參加。祝社區活動圓滿成功！
-
-社區居民 林芳 敬上`,
-        pinyin: `Zūnjìng de Wáng Zhǔrèn:
-
-Nín hǎo! Fēicháng gāoxìng kàndào shèqū wěiyuánhuì tuīdòng "Shèqū Jiǎnsù Shēnghuó Yuè", shēnwéi shèqū de yífènzǐ, wǒ yě xīwàng néng wèi huánjìng bǎohù jìn yífèn xīnlì.
-
-Zhēnduì dì yī ge wèntí, wǒ rènwéi jūmín kěyǐ cóng gòuwù yǔ wàishí liǎng ge rìcháng xíguàn zuòqǐ. Bǐrú shuō, chūmén mǎicài huò guàngjiē shí zìbèi huánbǎo fānbùdài, jùjué guòdù bāozhuāng de shāngpǐn; zài gòumǎi yǐnliào huò wàidài cāndiǎn shí, suíshēn xiédài kě chóngfù shǐyòng de bǎowēnbēi hé huánbǎo cānhé. Zhèxiē xiǎo jǔdòng suīrán kànsì wēibùzúdào, dàn zhǐyào měitiān jiānchí, jiù néng dàfú jiǎnshǎo yícìxìng sùjiāodài yǔ miǎnxǐ cānjù de làngfèi.
-
-Zhìyú rúhé gǔlì jūmín chángqī pèihé, wǒ jiànyì wěiyuánhuì kěyǐ cǎiqǔ "jiǎnglì zhìdù" yǔ "shèqū xuāndǎo" shuāngguǎn qíxià de cèlüè. Yìfāngmiàn, kěyǐ hé shèqū zhōubiān de chāoshì huò zǎocāndiàn hézuò, fánshì zìbèi huánbǎo bēidài de jūmín dōu néng lěijī diǎnshù huànqǔ xiǎo lǐwù huò zhéjiàquàn, ràng jiǎnsù biànde gèng yǒu dònglì; lìng yìfāngmiàn, yě néng zài zhōumò jǔbàn huánbǎo èrshǒu shìjí huò huíshōu shǒuzuòfāng, yòng yùjiào yúlè de fāngshì ràng dàjiā zài shēnghuó zhōng zìrán yǎngchéng jiǎnsù xíguàn.
-
-Xīwàng zhèxiē jiànyì néng wèi huódòng tígōng bāngzhù! Rúguǒ yǒu xūyào qīngnián zhìgōng xiézhù xuāndǎo, wǒ fēicháng lèyì bàomíng cānjiā. Zhù shèqū huódòng yuánmǎn chénggōng!
-
-Shèqū jūmín Lín Fāng jìngshàng`
-      }
-    ];
-
+  {
+    "id": "story-1",
+    "type": "story",
+    "unit": "Unit 1: Families and Communities",
+    "title": "端午節包粽子 (Making Zongzi for Dragon Boat Festival)",
+    "theme": "festival",
+    "images": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "modelEssay": "上個星期六是農曆五月初五端午節，也是我們家每年最熱鬧的日子。那天一早，媽媽就從市場買回了翠綠的粽葉、晶瑩的糯米、香菇和紅棗，準備在家裡包粽子。我從來沒有親手包過粽子，於是決定向經驗豐富的奶奶拜師學藝。\n\n一開始，我看著奶奶熟練地把兩片粽葉折成漏斗狀，填入糯米和餡料，再用棉線緊緊綁好，心想這一定很簡單。可是輪到我動手時，情況卻完全不同。我不是把米撒得滿桌都是，就是綁得太鬆，粽子還沒下鍋就散開了。看著桌上歪七扭八的粽子，我感到有點挫折，甚至想放棄。\n\n幸好奶奶沒有笑我，她耐心地握著我的手，一步一步教我怎麼控制力道、怎麼把葉子的邊角折緊。經過幾次反覆練習後，我終於成功包出了一個形狀飽滿的三角形粽子！接著我和爸爸、媽媽一起分工合作，不到一個小時，廚房裡就堆起了一座小山似的粽子。\n\n傍晚時分，熱騰騰的粽子終於出鍋了，清新的竹葉香氣飄滿了整個屋子。全家人圍坐在餐桌旁，一邊品嚐自己親手包的粽子，一邊聽爺爺講述屈原的故事。這次經歷不僅讓我學會了一項傳統手藝，更讓我深刻體會到家人團聚的溫暖與中華文化傳承的意義。",
+    "pinyin": "Shàng ge xīngqīliù shì nónglì wǔyuè chūwǔ Duānwǔjié, yě shì wǒmen jiā měinián zuì rènào de rìzi. Nà tiān yìzǎo, māma jiù cóng shìchǎng mǎihuí le cuìlǜ de zòngyè, jīngyíng de nuòmǐ, xiānggū hé hóngzǎo, zhǔnbèi zài jiālǐ bāo zòngzi. Wǒ cónglái méiyǒu qīnshǒu bāo guo zòngzi, yúshì juédìng xiàng jīngyàn fēngfù de nǎinai bàishī xuéyì.\n\nYìkāishǐ, wǒ kànzhe nǎinai shúliàn de bǎ liǎng piàn zòngyè zhé chéng lòudǒu zhuàng, tiánrù nuòmǐ hé xiànliào, zài yòng miánxiàn jǐnjǐn bǎnghǎo, xīnxiǎng zhè yídìng hěn jiǎndān. Kěshì lúndào wǒ dòngshǒu shí, qíngkuàng què wánquán bùtóng. Wǒ búshì bǎ mǐ sǎ de mǎnzhuō dōu shì, jiùshì bǎng de tài sōng, zòngzi hái méi xiàguō jiù sànkāi le. Kànzhe zhuōshàng wāiwāi niǔniǔ de zòngzi, wǒ gǎndào yǒudiǎn cuòzhé, shènzhì xiǎng fàngqì.\n\nXìnghǎo nǎinai méiyǒu xiào wǒ, tā nàixīn de wòzhe wǒ de shǒu, yíbù yíbù jiāo wǒ zěnme kòngzhì lìdào, zěnme bǎ yèzi de biānjiǎo zhéjǐn. Jīngguò jǐ cì fǎnfù liànxí hòu, wǒ zhōngyú chénggōng bāochū le yí ge xíngzhuàng bǎomǎn de sānjiǎoxíng zòngzi! Jiēzhe wǒ hé bàba, māma yìqǐ fēngōng hézuò, búdào yí ge xiǎoshí, chúfáng lǐ jiù duīqǐ le yí zuò xiǎoshān sìde zòngzi.\n\nBàngwǎn shífēn, rèténgténg de zòngzi zhōngyú chūguō le, qīngxīn de zhúyè xiāngqì piāomǎn le zhěnggè wūzi. Quánjiārén wéizuò zài cānzhuō páng, yìbiān pǐncháng zìjǐ qīnshǒu bāo de zòngzi, yìbiān tīng yéye jiǎngshù Qū Yuán de gùshi. Zhè cì jīnglì bùjǐn ràng wǒ xuéhuì le yí xiàng chuántǒng shǒuyì, gèng ràng wǒ shēnkè tǐhuì dào jiārén tuánjù de wēnnuǎn yǔ Zhōnghuá wénhuà chuánchéng de yìyì."
+  },
+  {
+    "id": "story-2",
+    "type": "story",
+    "unit": "Unit 6: Global Contexts",
+    "title": "社區公園環保義工日 (Community Park Cleanup Day)",
+    "theme": "eco",
+    "images": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "modelEssay": "上個週末，天氣晴朗，微風輕拂。高中生李明和同學小華報名參加了社區環保協會舉辦的「綠色公園義工日」活動。清晨八點，他們拿著手套和夾子走進社區公園，卻驚訝地發現草地上到處都是塑膠瓶、飲料罐和廢棄的紙張，原本美麗的公園顯得十分凌亂。\n\n面對滿地的垃圾，李明和小華沒有猶豫，立刻開始分工清理。首先，他們把草坪和步道上的垃圾仔細撿起來，並嚴格按照「可回收物」、「廚餘」和「一般垃圾」進行分類，分別放進不同顏色的環保袋裡。雖然太陽漸漸升高，兩人都流了不少汗，但想到能讓環境變得更好，他們一點也不覺得累。\n\n清理完垃圾後，下午他們又加入了一個植樹小組。在園藝師傅的指導下，大家一起挖土、種下小樹苗並細心澆水。小華還開心地說，幾年後這些樹苗長大成蔭，大家就可以在樹下乘涼聊天了。\n\n活動結束時，原本雜亂的公園已經煥然一新，不僅路面一塵不染，還多了幾棵充滿生機的小樹。路過的居民紛紛向義工們豎起大拇指。這次活動讓李明深刻明白，保護環境不能只靠口號，只要每個人都願意付諸行動，社區就會變得更加美好。",
+    "pinyin": "Shàng ge zhōumò, tiānqì qínglǎng, wēifēng qīngfú. Gāozhōngshēng Lǐ Míng hé tóngxué Xiǎohuá bàomíng cānjiā le shèqū huánbǎo xiéhuì jǔbàn de \"Lǜsè Gōngyuán Yìgōng Rì\" huódòng. Qīngchén bādiǎn, tāmen názhe shǒutào hé jiāzi zǒujìn shèqū gōngyuán, què jīngyà de fāxiàn cǎodì shàng dàochù dōu shì sùjiāopíng, yǐnliàoguàn hé fèiqì de zhǐzhāng, yuánběn měilì de gōngyuán xiǎnde shífēn língluàn.\n\nMiànduì mǎndì de lèsè, Lǐ Míng hé Xiǎohuá méiyǒu yóuyù, lìkè kāishǐ fēngōng qīnglǐ. Shǒuxiān, tāmen bǎ cǎopíng hé bùdào shàng de lèsè zǐxì jiǎn qǐlái, bìng yángé ànzhào \"kě huíshōu wù\", \"chúyú\" hé \"yìbān lèsè\" jìnxíng fēnlèi, fēnbié fàngjìn bùtóng yánsè de huánbǎo dài lǐ. Suīrán tàiyáng jiànjiàn shēnggāo, liǎng rén dōu liú le bùshǎo hàn, dàn xiǎngdào néng ràng huánjìng biànde gèng hǎo, tāmen yìdiǎn yě bù juéde lèi.\n\nQīnglǐ wán lèsè hòu, xiàwǔ tāmen yòu jiārù le yí ge zhíshù xiǎozǔ. Zài yuányì shīfu de zhǐdǎo xià, dàjiā yìqǐ wātǔ, zhòngxià xiǎo shùmiáo bìng xìxīn jiāoshuǐ. Xiǎohuá hái kāixīn de shuō, jǐ nián hòu zhèxiē shùmiáo zhǎngdà chéngyīn, dàjiā jiù kěyǐ zài shùxià chéngliáng liáotiān le.\n\nHuódòng jiéshù shí, yuánběn záluàn de gōngyuán yǐjīng huànrán yìxīn, bùjǐn lùmiàn yìchén bùrǎn, hái duō le jǐ kē chōngmǎn shēngjī de xiǎoshù. Lùguò de jūmín fēnfēn xiàng yìgōngmen shùqǐ dàmǔzhǐ. Zhè cì huódòng ràng Lǐ Míng shēnkè míngbái, bǎohù huánjìng bùnéng zhǐ kào kǒuhào, zhǐyào měi ge rén dōu yuànyì fùzhū xíngdòng, shèqū jiù huì biànde gèngjiā měihǎo."
+  },
+  {
+    "id": "story-3",
+    "type": "story",
+    "unit": "Unit 4: Science and Technology",
+    "title": "教爺爺使用智慧型手機 (Teaching Grandpa to Use a Smartphone)",
+    "theme": "tech",
+    "images": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "modelEssay": "近年來智慧型手機普及，但住在鄉下的張爺爺卻一直只用傳統按鍵手機。今年暑假，孫女小美特別帶著一部新買的智慧型手機回鄉下看望爺爺，希望能教會他使用現代科技，拉近祖孫之間的距離。\n\n剛開始學習時，爺爺對著平滑的螢幕顯得有些手足無措。他不知道該怎麼滑動畫面，字體對他來說也太小，常常不小心點錯按鈕，螢幕突然跳出陌生的頁面。爺爺急得直搖頭，嘆氣說自己年紀大了，學不會這些年輕人的新玩意兒。\n\n看到爺爺有點灰心，小美立刻安慰他，並想出了一個好辦法。她先把手機的字體調到最大，再把常用的「視訊通話」和「天氣預報」圖示移到桌面最顯眼的地方，還在一張小卡片上畫下操作步驟。接著，小美牽著爺爺的手，陪著他一次又一次地練習撥打視訊電話和傳送語音訊息。\n\n到了晚上，爺爺已經能夠熟練地打開視訊軟體了。當螢幕裡出現遠在國外工作的兒子一家人的笑臉時，爺爺高興得合不攏嘴，連聲稱讚科技真神奇。透過這次溫馨的互動，小美不僅讓爺爺體會到科技帶來的便利，更用耐心與關愛縮短了世代之間的距離。",
+    "pinyin": "Jìnniánlái zhìhuìxíng shǒujī pǔjí, dàn zhù zài xiāngxià de Zhāng yéye què yìzhí zhǐ yòng chuántǒng ànjiàn shǒujī. Jīnnián shǔjià, sūnnǚ Xiǎoměi tèbié dàizhe yí bù xīn mǎi de zhìhuìxíng shǒujī huí xiāngxià kànwàng yéye, xīwàng néng jiāohuì tā shǐyòng xiàndài kējì, lājìn zǔsūn zhījiān de jùlí.\n\nGāng kāishǐ xuéxí shí, yéye duìzhe pínghuá de yíngmù xiǎnde yǒuxiē shǒuzú wúcuò. Tā bù zhīdào gāi zěnme huádòng huàmiàn, zìtǐ duì tā láishuō yě tài xiǎo, chángcháng bù xiǎoxīn diǎncuò ànniǔ, yíngmù tūrán tiàochū mòshēng de yèmiàn. Yéye jí de zhí yáotóu, tànqì shuō zìjǐ niánjì dà le, xuébúhuì zhèxiē niánqīngrén de xīn wányìr.\n\nKàndào yéye yǒudiǎn huīxīn, Xiǎoměi lìkè ānwèi tā, bìng xiǎngchū le yí ge hǎo bànfǎ. Tā xiān bǎ shǒujī de zìtǐ tiáo dào zuìdà, zài bǎ chángyòng de \"shìxùn tōnghuà\" hé \"tiānqì yùbào\" túshì yí dào zhuōmiàn zuì xiǎnyǎn de dìfang, hái zài yì zhāng xiǎo kǎpiàn shàng huàxià cāozuò bùzhòu. Jiēzhe, Xiǎoměi qiānzhe yéye de shǒu, péizhe tā yícì yòu yícì de liànxí bōdǎ shìxùn diànhuà hé chuánsòng yǔyīn xùnxī.\n\nDào le wǎnshàng, yéye yǐjīng nénggòu shúliàn de dǎkāi shìxùn ruǎntǐ le. Dāng yíngmù lǐ chūxiàn yuǎn zài guówài gōngzuò de érzi yìjiārén de xiàoliǎn shí, yéye gāoxìng de hébùlǒngzuǐ, liánshēng chēngzàn kējì zhēn shénqí. Tòuguò zhè cì wēnxīn de hùdòng, Xiǎoměi bùjǐn ràng yéye tǐhuì dào kējì dàilái de biànlì, gèng yòng nàixīn yǔ guān'ài suōduǎn le shìdài zhījiān de jùlí."
+  },
+  {
+    "id": "story-4",
+    "type": "story",
+    "unit": "Unit 5: Contemporary Life",
+    "title": "旅途中遺失背包 (Losing a Backpack While Traveling)",
+    "theme": "lost",
+    "images": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "modelEssay": "去年春假，大學生陳文浩獨自搭高鐵前往古城旅遊。一下車，車站裡人山人海，他急著確認轉乘公車的資訊，坐在候車室的長椅上休息了一下，隨後便拖著行李箱匆匆走出了車站。\n\n直到站在街道的指示牌前準備買門票時，文浩一摸肩膀，才猛然發現自己的後背包不見了！裡面不僅裝著錢包、證件和相機，還有回程的車票。那一刻他心急如焚，額頭冒出冷汗，趕緊沿著原路跑回車站尋找，卻怎麼也找不到。\n\n就在文浩不知所措的時候，他看到車站大廳的服務台，於是立刻跑過去向工作人員求助。服務人員聽完他的描述後，先安撫他的情緒，並協助調閱失物招領系統的登記紀錄。幸運的是，不到十分鐘，工作人員就告訴他，剛才有一位好心的清潔阿姨在候車椅下撿到了一個一模一樣的背包。\n\n核對完證件後，文浩順利領回了失而復得的背包，裡面的東西一樣也沒有少。他連聲向工作人員和那位熱心的阿姨道謝，心情也從焦急轉為滿滿的感動。這段小插曲不但沒有毀掉他的假期，反而讓他深深感受到陌生人的溫暖與助人為樂的美德。",
+    "pinyin": "Qùnián chūnjià, dàxuéshēng Chén Wénhào dúzì dā gāotiě qiánwǎng gǔchéng lǚyóu. Yí xiàchē, chēzhàn lǐ rénshān rénhǎi, tā jízhe quèrèn zhuǎnchéng gōngchē de zīxùn, zuò zài hòuchēshì de chángyǐ shàng xiūxi le yíxià, suíhòu biàn tuōzhe xínglixiāng cōngcōng zǒuchū le chēzhàn.\n\nZhídào zhàn zài jiēdào de zhǐshìpái qián zhǔnbèi mǎi ménpiào shí, Wénhào yì mō jiānbǎng, cái měngrán fāxiàn zìjǐ de hòubēibāo bújiàn le! Lǐmiàn bùjǐn zhuāngzhe qiánbāo, zhèngjiàn hé xiàngjī, hái yǒu huíchéng de chēpiào. Nà yí kè tā xīnjí rúfén, étóu màochū lěnghàn, gǎnjǐn yánzhe yuánlù pǎohuí chēzhàn xúnzhǎo, què zěnme yě zhǎobúdào.\n\nJiù zài Wénhào bùzhī suǒcuò de shíhou, tā kàndào chēzhàn dàtīng de fúwùtái, yúshì lìkè pǎo guòqù xiàng gōngzuò rényuán qiúzhù. Fúwù rényuán tīngwán tā de miáoshù hòu, xiān ānfǔ tā de qíngxù, bìng xiézhù tiàoyuè shīwù zhāolǐng xìtǒng de dēngjì jìlù. Xìngyùn de shì, búdào shí fēnzhōng, gōngzuò rényuán jiù gàosu tā, gāngcái yǒu yí wèi hǎoxīn de qīngjié āyí zài hòuchēyǐ xià jiǎndào le yí ge yìmó yíyàng de bēibāo.\n\nHéduì wán zhèngjiàn hòu, Wénhào shùnlì lǐnghuí le shī'ér fùdé de bēibāo, lǐmiàn de dōngxi yíyàng yě méiyǒu shǎo. Tā liánshēng xiàng gōngzuò rényuán hé nà wèi rèxīn de āyí dàoxiè, xīnqíng yě cóng jiāojí zhuǎnwéi mǎnmǎn de gǎndòng. Zhè duàn xiǎo chāqǔ búdàn méiyǒu huǐdiào tā de jiàqī, fǎn'ér ràng tā shēnshēn gǎnshòu dào mòshēngrén de wēnnuǎn yǔ zhùrén wéilè de měidé."
+  },
+  {
+    "id": "story-5",
+    "type": "story",
+    "unit": "Unit 3: Art and Creativity",
+    "title": "古鎮茶館的文化體驗 (Cultural Experience at an Old-Town Teahouse)",
+    "theme": "tea",
+    "images": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "modelEssay": "這個週末，交換學生大衛和中國朋友林曉一起造訪了一座歷史悠久的水鄉古鎮。走進古色古香的木造茶館時，大衛立刻被桌面上精緻的紫砂茶壺和牆上懸掛的山水畫深深吸引。這是他第一次近距離接觸傳統的中國茶藝。\n\n茶藝師傅微笑著邀請他們入座，並示範了溫壺、投茶、沖泡與奉茶的過程。只見清澈的熱水注入茶壺，淡淡的龍井茶香立刻隨著熱氣瀰漫開來。大衛小心翼翼地端起小巧的茶杯，先聞其香，再細細品嚐一口，原本微苦的茶湯在口中竟化作了清甜的回甘，讓他讚嘆不已。\n\n喝完茶後，古鎮裡的老師傅還邀請大衛體驗中國書法。老師傅遞給他一支毛筆，教他如何在宣紙上寫下「和」與「靜」兩個漢字。雖然一開始大衛手有些抖，墨汁也濃淡不均，但在曉曉的鼓勵下，他慢慢靜下心來，終於完成了一幅像模像樣的書法作品。\n\n夕陽西下時，他們坐在茶館的窗邊，看著小橋流水的美景再次舉杯品茶。大衛開心地表示，這趟茶館之旅讓他真正體會到「慢生活」的哲學與中華藝術追求和諧的意境，這將成為他留學生活中最珍貴的回憶。",
+    "pinyin": "Zhège zhōumò, jiāohuàn xuésheng Dàwèi hé Zhōngguó péngyou Lín Xiǎo yìqǐ zàofǎng le yí zuò lìshǐ yōujiǔ de shuǐxiāng gǔzhèn. Zǒujìn gǔsè gǔxiāng de mùzào cháguǎn shí, Dàwèi lìkè bèi zhuōmiàn shàng jīngzhì de zǐshā cháhú hé qiángshàng xuánguà de shānshuǐhuà shēnshēn xīyǐn. Zhè shì tā dì yī cì jìn jùlí jiēchù chuántǒng de Zhōngguó cháyì.\n\nCháyì shīfu wēixiào zhe yāoqǐng tāmen rùzuò, bìng shìfàn le wēnhú, tóuchá, chōngpào yǔ fèngchá de guòchéng. Zhǐjiàn qīngchè de rèshuǐ zhùrù cháhú, dàndàn de Lóngjǐng cháxiāng lìkè suízhe rèqì mímàn kāilái. Dàwèi xiǎoxīn yìyì de duānqǐ xiǎoqiǎo de chábēi, xiān wén qí xiāng, zài xìxì pǐncháng yì kǒu, yuánběn wēikǔ de chátāng zài kǒuzhōng jìng huàzuò le qīngtián de huígān, ràng tā zàntàn bùyǐ.\n\nHēwán chá hòu, gǔzhèn lǐ de lǎo shīfu hái yāoqǐng Dàwèi tǐyàn Zhōngguó shūfǎ. Lǎo shīfu dìgěi tā yì zhī máobǐ, jiāo tā rúhé zài xuānzhǐ shàng xiěxià \"Hé\" yǔ \"Jìng\" liǎng ge Hànzì. Suīrán yìkāishǐ Dàwèi shǒu yǒuxiē dǒu, mòzhī yě nóngdàn bùjūn, dàn zài Xiǎoxiǎo de gǔlì xià, tā mànmàn jìngxià xīn lái, zhōngyú wánchéng le yì fú xiàngmú xiàngyàng de shūfǎ zuòpǐn.\n\nXīyáng xīxià shí, tāmen zuò zài cháguǎn de chuāngbiān, kànzhe xiǎoqiáo liúshuǐ de měijǐng zàicì jǔbēi pǐnchá. Dàwèi kāixīn de biǎoshì, zhè tàng cháguǎn zhī lǚ ràng tā zhēnzhèng tǐhuì dào \"màn shēnghuó\" de zhéxué yǔ Zhōnghuá yìshù zhuīqiú héxié de yìjìng, zhè jiāng chéngwéi tā liúxué shēnghuó zhōng zuì zhēnguì de huíyì."
+  },
+  {
+    "id": "email-1",
+    "type": "email",
+    "unit": "Unit 2: Language and Culture",
+    "title": "學校新增外語課程建議 (School Foreign Language Course Proposal)",
+    "from": "劉校長 (Principal Liu)",
+    "subject": "關於學校下學年新增語言課程的調查",
+    "body": "中文班的各位同學：\n\n現在很多人都能說兩種或者更多的語言。我們學校現在已經有中文和西班牙語的課程。為了滿足學生們的學習需求，我們打算在下學年開設更多的語言課程。\n\n請問：\n1. 你希望我們學校新增加哪種語言課程？為什麼？\n2. 另外，你認為學習多種語言對學生有什麼好處？\n\n期待你們的寶貴意見，謝謝！\n\n劉校長",
+    "modelEssay": "尊敬的劉校長：\n\n您好！我是中文班的學生王明。非常感謝您願意傾聽學生們的心聲，徵詢我們對於新開設語言課程的建議。\n\n針對您的問題，我希望學校能考慮新增加「日語」課程。首先，日本文化在青少年當中非常受歡迎，許多同學對動漫、美食以及日本傳統文化都有濃厚的興趣，因此選修人數一定會很踴躍。其次，日語與中文有許多相通的漢字，這對已經學過中文的同學來說，不僅能產生親切感，學習起來也會更加事半功倍。\n\n此外，我認為學習多種語言對學生的成長有極大的好處。語言是認識不同文化的鑰匙，透過學習外語，我們能夠開闊國際視野，學會以更包容和尊重的態度看待多元世界。同時，研究也顯示掌握多種語言能訓練大腦的靈活度，提升解決問題的能力，對我們未來的升學與職業發展都非常有幫助。\n\n再次感謝校長對語言教育的重視，希望我的建議能為學校帶來參考價值。\n\n敬祝\n校務昌隆！\n\n學生 王明 敬上",
+    "pinyin": "Zūnjìng de Liú Xiàozhǎng:\n\nNín hǎo! Wǒ shì Zhōngwén bān de xuésheng Wáng Míng. Fēicháng gǎnxiè nín yuànyì qīngtīng xuéshengmen de xīnshēng, zhēngxún wǒmen duìyú xīn kāishè yǔyán kèchéng de jiànyì.\n\nZhēnduì nín de wèntí, wǒ xīwàng xuéxiào néng kǎolǜ xīn zēngjiā \"Rìyǔ\" kèchéng. Shǒuxiān, Rìběn wénhuà zài qīngshàonián dāngzhōng fēicháng shòu huānyíng, xǔduō tóngxué duì dòngmàn, měishí yǐjí Rìběn chuántǒng wénhuà dōu yǒu nónghòu de xìngqù, yīncǐ xuǎnxiū rénshù yídìng huì hěn yǒngyuè. Qícì, Rìyǔ yǔ Zhōngwén yǒu xǔduō xiāngtōng de Hànzì, zhè duì yǐjīng xuéguo Zhōngwén de tóngxué láishuō, bùjǐn néng chǎnshēng qīnqiègǎn, xuéxí qǐlái yě huì gèngjiā shìbàn gōngbèi.\n\nCǐwài, wǒ rènwéi xuéxí duōzhǒng yǔyán duì xuésheng de chéngzhǎng yǒu jídà de hǎochu. Yǔyán shì rènshi bùtóng wénhuà de yàoshi, tòuguò xuéxí wàiyǔ, wǒmen nénggòu kāikuò guójì shìyě, xuéhuì yǐ gèng bāoróng hé zūnzhòng de tàidu kàndài duōyuán shìjiè. Tóngshí, yánjiū yě xiǎnshì zhǎngwò duōzhǒng yǔyán néng xùnliàn dànǎo de línghuódù, tíshēng jiějué wèntí de nénglì, duì wǒmen wèilái de shēngxué yǔ zhíyè fāzhǎn dōu fēicháng yǒu bāngzhù.\n\nZàicì gǎnxiè Xiàozhǎng duì yǔyán jiàoyù de zhòngshì, xīwàng wǒ de jiànyì néng wèi xuéxiào dàilái cānkǎo jiàzhí.\n\nJìngzhù\nXiàowù chānglóng!\n\nXuésheng Wáng Míng jìngshàng"
+  },
+  {
+    "id": "email-2",
+    "type": "email",
+    "unit": "Unit 1: Families and Communities",
+    "title": "春節文化週攤位籌備 (Lunar New Year Cultural Booth)",
+    "from": "李雲 (Li Yun - 中文社社長)",
+    "subject": "急件：下週社區春節文化攤位的活動點子",
+    "body": "你好！\n\n下個週末我們中文社要在社區活動中心舉辦「春節文化體驗攤位」，希望能吸引不同文化背景的居民來參加。我目前還在規劃攤位的內容。\n\n想請教你兩個問題：\n1. 你建議我們在攤位上設計什麼樣的文化體驗活動或美食？為什麼這樣安排比較吸引人？\n2. 為了讓不熟悉中文的社區居民也能樂在其中，你覺得我們在宣傳或現場安排上還需要注意什麼？\n\n祝一切順利，盼覆！\n\n李雲",
+    "modelEssay": "李雲你好：\n\n收到你的來信我很開心！聽說我們中文社要參與社區的春節活動，我覺得這是一個推廣中華文化的好機會。\n\n關於攤位的設計，我建議可以結合「現場寫春聯」和「DIY 包餃子」兩個活動。首先，紅色的春聯在視覺上非常喜氣，能立刻吸引路過民眾的目光；讓大家親手拿起毛筆寫下「福」字或「春」字，還能把親手寫的作品帶回家做紀念，參與感十足。其次，美食最容易拉近人與人之間的距離，讓小朋友和家長一起體驗包餃子，不僅趣味性高，也能讓他們了解春節團圓的意義。\n\n至於如何讓不熟悉中文的居民也能輕鬆參與，我有兩個小建議。第一，現場所有的海報、活動說明和食材介紹，最好都採用中英雙語標示，並加上簡單的圖案說明。第二，我們可以安排幾位雙語流利的社員擔任引導志工，熱情地向居民解釋活動背後的文化故事，這樣就能避免語言隔閡帶來的距離感。\n\n希望這些點子對你有幫助！如果還需要人手佈置攤位，隨時告訴我，我很樂意幫忙！\n\n祝籌備順利！\n\n小華",
+    "pinyin": "Lǐ Yún nǐhǎo:\n\nShōudào nǐ de láixìn wǒ hěn kāixīn! Tīngshuō wǒmen Zhōngwénshè yào cānyù shèqū de Chūnjié huódòng, wǒ juéde zhè shì yí ge tuīguǎng Zhōnghuá wénhuà de hǎo jīhuì.\n\nGuānyú tānwèi de shèjì, wǒ jiànyì kěyǐ jiéhé \"xiànchǎng xiě chūnlián\" hé \"DIY bāo jiǎozi\" liǎng ge huódòng. Shǒuxiān, hóngsè de chūnlián zài shìjué shàng fēicháng xǐqì, néng lìkè xīyǐn lùguò mínzhòng de mùguāng; ràng dàjiā qīnshǒu náqǐ máobǐ xiěxià \"Fú\" zì huò \"Chūn\" zì, hái néng bǎ qīnshǒu xiě de zuòpǐn dài huíjiā zuò jìniàn, cānyùgǎn shízú. Qícì, měishí zuì róngyì lājìn rén yǔ rén zhījiān de jùlí, ràng xiǎopéngyou hé jiāzhǎng yìqǐ tǐyàn bāo jiǎozi, bùjǐn qùwèixìng gāo, yě néng ràng tāmen liǎojiě Chūnjié tuányuán de yìyì.\n\nZhìyú rúhé ràng bù shúxī Zhōngwén de jūmín yě néng qīngsōng cānyù, wǒ yǒu liǎng ge xiǎo jiànyì. Dì yī, xiànchǎng suǒyǒu de hǎibào, huódòng shuōmíng hé shícái jièshào, zuìhǎo dōu cǎiyòng Zhōng-Yīng shuāngyǔ biāoshì, bìng jiāshàng jiǎndān de tú'àn shuōmíng. Dì èr, wǒmen kěyǐ ānpái jǐ wèi shuāngyǔ liúlì de shèyuán dānrèn yǐndǎo zhìgōng, rèqíng de xiàng jūmín jiěshì huódòng bèihòu de wénhuà gùshi, zhèyàng jiù néng bìmiǎn yǔyán géhé dàilái de jùlígǎn.\n\nXīwàng zhèxiē diǎnzi duì nǐ yǒu bāngzhù! Rúguǒ hái xūyào rénshǒu bùzhì tānwèi, suíshí gàosu wǒ, wǒ hěn lèyì bāngmáng!\n\nZhù chóubèi shùnlì!\n\nXiǎohuá"
+  },
+  {
+    "id": "email-3",
+    "type": "email",
+    "unit": "Unit 4: Science and Technology",
+    "title": "高鐵環保與旅遊規劃 (High-Speed Rail & Eco Travel)",
+    "from": "陳叔叔 (Uncle Chen)",
+    "subject": "討論下個月去上海和杭州的交通方式",
+    "body": "小玲：\n\n好久不見！聽說你下個月要和幾位大學同學一起從北京去上海和杭州旅遊。我知道現在年輕人有很多不同的交通選擇，例如搭飛機或者搭高鐵。\n\n我想問問你：\n1. 你們最後決定選擇哪一種交通工具？為什麼？\n2. 另外，你覺得現在高速鐵路的發展對人們的生活和環境帶來了哪些影響？\n\n有空的時候回覆我吧！\n\n陳叔叔",
+    "modelEssay": "陳叔叔：\n\n您好！好久不見，謝謝您的關心！我們最近確實正在積極規劃下個月的江南之旅。\n\n關於交通工具的選擇，我們最後決定搭乘「高鐵」前往上海和杭州。原因有兩個：第一，高鐵車站大多位於市中心，不像機場離市區那麼遠，也不需要提前兩個小時去辦理繁瑣的登機與安檢手續，整體算下來反而更節省時間。第二，高鐵的準點率非常高，座位寬敞舒適，沿途還能欣賞窗外變換的風景，非常適合幾個朋友一起聊天拍照。\n\n另外，我認為高鐵的快速發展對人們的生活與環境都帶來了深遠的正面影響。在生活方面，高鐵大幅縮短了城市之間的距離，促進了商業交流與旅遊業的繁榮，讓「一日生活圈」成為現實。在環境方面，高鐵主要使用電力驅動，與汽車和短程飛機相比，能顯著減少碳排放與能源消耗，是一種更加環保、低碳的綠色交通選擇。\n\n等我們旅行結束後，再把旅途中拍的照片分享給您看！祝您身體健康，工作順利！\n\n小玲 敬上",
+    "pinyin": "Chén Shūshu:\n\nNín hǎo! Hǎojiǔ bújiàn, xièxie nín de guānxīn! Wǒmen zuìjìn quèshí zhèngzài jījí guīhuà xià ge yuè de Jiāngnán zhī lǚ.\n\nGuānyú jiāotōng gōngjù de xuǎnzé, wǒmen zuìhòu juédìng dāchéng \"gāotiě\" qiánwǎng Shànghǎi hé Hángzhōu. Yuányīn yǒu liǎng ge: dì yī, gāotiě chēzhàn dàduō wèiyú shìzhōngxīn, búxiàng jīchǎng lí shìqū nàme yuǎn, yě bù xūyào tíqián liǎng ge xiǎoshí qù bànlǐ fánsuǒ de dēngjī yǔ ānjiǎn shǒuxù, zhěngtǐ suàn xiàlái fǎn'ér gèng jiéshěng shíjiān. Dì èr, gāotiě de zhǔndiǎnlǜ fēicháng gāo, zuòwèi kuānchǎng shūshì, yántú hái néng xīnshǎng chuāngwài biànhuàn de fēngjǐng, fēicháng shìhé jǐ ge péngyou yìqǐ liáotiān pāizhào.\n\nLìngwài, wǒ rènwéi gāotiě de kuàisù fāzhǎn duì rénmen de shēnghuó yǔ huánjìng dōu dàilái le shēnyuǎn de zhèngmiàn yǐngxiǎng. Zài shēnghuó fāngmiàn, gāotiě dàfú suōduǎn le chéngshì zhījiān de jùlí, cùjìn le shāngyè jiāoliú yǔ lǚyóuyè de fánróng, ràng \"yírì shēnghuóquān\" chéngwéi xiànshí. Zài huánjìng fāngmiàn, gāotiě zhǔyào shǐyòng diànlì qūdòng, yǔ qìchē hé duǎnchéng fēijī xiāngbǐ, néng xiǎnzhù jiǎnshǎo tàn páifàng yǔ néngyuán xiāohào, shì yì zhǒng gèngjiā huánbǎo, dītàn de lǜsè jiāotōng xuǎnzé.\n\nDěng wǒmen lǚxíng jiéshù hòu, zài bǎ lǚtú zhōng pāi de zhàopiàn fēnxiǎng gěi nín kàn! Zhù nín shēntǐ jiànkāng, gōngzuò shùnlì!\n\nXiǎolíng jìngshàng"
+  },
+  {
+    "id": "email-4",
+    "type": "email",
+    "unit": "Unit 5: Contemporary Life",
+    "title": "電子閱讀與紙本書籍探討 (E-Books vs. Print Books)",
+    "from": "張老師 (Teacher Zhang)",
+    "subject": "下週中文閱讀課討論主題預告",
+    "body": "各位同學好：\n\n隨著數位科技越來越發達，現在許多人都習慣用平板電腦或手機看電子書，不過也有不少讀者依然偏愛傳統的紙本書。下星期的中文課，我們要針對這個主題進行小組討論。\n\n請你在課前先寫信告訴我你的想法：\n1. 你個人比較喜歡閱讀電子書還是紙本書？請說明兩個理由。\n2. 你認為圖書館或學校應該如何鼓勵現代青少年培養良好的閱讀習慣？\n\n請在本週五前回覆給我。\n\n張老師",
+    "modelEssay": "敬愛的張老師：\n\n您好！很期待下週中文課的閱讀主題討論，我先透過這封信與您分享我個人的看法。\n\n就我個人而言，雖然電子書攜帶方便，但我還是比較喜歡閱讀「紙本書」。理由主要有兩點：第一，閱讀紙本書時，我的眼睛比較不容易感到疲勞，而且沒有手機訊息或網路通知的干擾，能讓我更專心沉浸在書中的世界裡。第二，我很喜歡在紙頁上親手做筆記、畫重點，翻動書頁時的觸感與淡淡的紙張墨香，能帶給我一種獨特的儀式感與成就感。\n\n至於學校和圖書館該如何鼓勵青少年多閱讀，我認為可以從「豐富館藏」與「舉辦互動活動」兩方面著手。例如，圖書館可以定期採購貼近青少年興趣的跨領域書籍或雙語讀物；同時，學校也可以組織線上或實體的「讀書會」與「好書分享週」，讓同學們彼此推薦喜歡的書，把孤單的閱讀變成有趣的社交活動。\n\n以上是我對這個主題的思考，希望對下週的課堂討論有所幫助！敬祝教安！\n\n學生 志強 敬上",
+    "pinyin": "Jìng'ài de Zhāng Lǎoshī:\n\nNín hǎo! Hěn qīdài xiàzhōu Zhōngwén kè de yuèdú zhǔtí tǎolùn, wǒ xiān tòuguò zhè fēng xìn yǔ nín fēnxiǎng wǒ gèrén de kànfǎ.\n\nJiù wǒ gèrén éryán, suīrán diànzǐshū xiédài fāngbiàn, dàn wǒ háishì bǐjiào xǐhuan yuèdú \"zhǐběnshū\". Lǐyóu zhǔyào yǒu liǎng diǎn: dì yī, yuèdú zhǐběnshū shí, wǒ de yǎnjing bǐjiào bù róngyì gǎndào píláo, érqiě méiyǒu shǒujī xùnxī huò wǎnglù tōngzhī de gānrǎo, néng ràng wǒ gèng zhuānxīn chénjìn zài shūzhōng de shìjiè lǐ. Dì èr, wǒ hěn xǐhuan zài zhǐyè shàng qīnshǒu zuò bǐjì, huà zhòngdiǎn, fāndòng shūyè shí de chùgǎn yǔ dàndàn de zhǐzhāng mòxiāng, néng dàigěi wǒ yì zhǒng dútè de yíshìgǎn yǔ chéngjiùgǎn.\n\nZhìyú xuéxiào hé túshūguǎn gāi rúhé gǔlì qīngshàonián duō yuèdú, wǒ rènwéi kěyǐ cóng \"fēngfù guǎncáng\" yǔ \"jǔbàn hùdòng huódòng\" liǎng fāngmiàn zhuóshǒu. Lìrú, túshūguǎn kěyǐ dìngqī cǎigòu tiējìn qīngshàonián xìngqù de kuàlǐngyù shūjí huò shuāngyǔ dúwù; tóngshí, xuéxiào yě kěyǐ zǔzhī xiànshàng huò shítǐ de \"dúshūhuì\" yǔ \"hǎoshū fēnxiǎng zhōu\", ràng tóngxuémen bǐcǐ tuījiàn xǐhuan de shū, bǎ gūdān de yuèdú biànchéng yǒuqù de shèjiāo huódòng.\n\nYǐshàng shì wǒ duì zhège zhǔtí de sīkǎo, xīwàng duì xiàzhōu de kètáng tǎolùn yǒu suǒ bāngzhù! Jìngzhù jiào'ān!\n\nXuésheng Zhìqiáng jìngshàng"
+  },
+  {
+    "id": "email-5",
+    "type": "email",
+    "unit": "Unit 6: Global Contexts",
+    "title": "社區減塑與永續生活建議 (Community Plastic Reduction)",
+    "from": "社區委員會王主任 (Director Wang)",
+    "subject": "邀請青年代表對「社區減塑行動」提出建議",
+    "body": "各位社區青年朋友：\n\n為了減少塑膠垃圾對地球環境的污染，我們社區委員會下個月打算推動「社區減塑生活月」。我們非常重視年輕一代的創意和行動力。\n\n想請教你的意見：\n1. 在日常生活中，你覺得大家可以用哪些具體的方法來減少使用一次性的塑膠製品？\n2. 如果要讓更多社區居民願意長期配合，委員會應該採取什麼措施來鼓勵大家？\n\n非常感謝你的參與！\n\n王主任",
+    "modelEssay": "尊敬的王主任：\n\n您好！非常高興看到社區委員會推動「社區減塑生活月」，身為社區的一份子，我也希望能為環境保護盡一份心力。\n\n針對第一個問題，我認為居民可以從購物與外食兩個日常習慣做起。比如說，出門買菜或逛街時自備環保帆布袋，拒絕過度包裝的商品；在購買飲料或外帶餐點時，隨身攜帶可重複使用的保溫杯和環保餐盒。這些小舉動雖然看似微不足道，但只要每天堅持，就能大幅減少一次性塑膠袋與免洗餐具的浪費。\n\n至於如何鼓勵居民長期配合，我建議委員會可以採取「獎勵制度」與「社區宣導」雙管齊下的策略。一方面，可以和社區周邊的超市或早餐店合作，凡是自備環保杯袋的居民都能累積點數換取小禮物或折價券，讓減塑變得更有動力；另一方面，也能在週末舉辦環保二手市集或回收手作坊，用寓教於樂的方式讓大家在生活中自然養成減塑習慣。\n\n希望這些建議能為活動提供幫助！如果有需要青年志工協助宣導，我非常樂意報名參加。祝社區活動圓滿成功！\n\n社區居民 林芳 敬上",
+    "pinyin": "Zūnjìng de Wáng Zhǔrèn:\n\nNín hǎo! Fēicháng gāoxìng kàndào shèqū wěiyuánhuì tuīdòng \"Shèqū Jiǎnsù Shēnghuó Yuè\", shēnwéi shèqū de yífènzǐ, wǒ yě xīwàng néng wèi huánjìng bǎohù jìn yífèn xīnlì.\n\nZhēnduì dì yī ge wèntí, wǒ rènwéi jūmín kěyǐ cóng gòuwù yǔ wàishí liǎng ge rìcháng xíguàn zuòqǐ. Bǐrú shuō, chūmén mǎicài huò guàngjiē shí zìbèi huánbǎo fānbùdài, jùjué guòdù bāozhuāng de shāngpǐn; zài gòumǎi yǐnliào huò wàidài cāndiǎn shí, suíshēn xiédài kě chóngfù shǐyòng de bǎowēnbēi hé huánbǎo cānhé. Zhèxiē xiǎo jǔdòng suīrán kànsì wēibùzúdào, dàn zhǐyào měitiān jiānchí, jiù néng dàfú jiǎnshǎo yícìxìng sùjiāodài yǔ miǎnxǐ cānjù de làngfèi.\n\nZhìyú rúhé gǔlì jūmín chángqī pèihé, wǒ jiànyì wěiyuánhuì kěyǐ cǎiqǔ \"jiǎnglì zhìdù\" yǔ \"shèqū xuāndǎo\" shuāngguǎn qíxià de cèlüè. Yìfāngmiàn, kěyǐ hé shèqū zhōubiān de chāoshì huò zǎocāndiàn hézuò, fánshì zìbèi huánbǎo bēidài de jūmín dōu néng lěijī diǎnshù huànqǔ xiǎo lǐwù huò zhéjiàquàn, ràng jiǎnsù biànde gèng yǒu dònglì; lìng yìfāngmiàn, yě néng zài zhōumò jǔbàn huánbǎo èrshǒu shìjí huò huíshōu shǒuzuòfāng, yòng yùjiào yúlè de fāngshì ràng dàjiā zài shēnghuó zhōng zìrán yǎngchéng jiǎnsù xíguàn.\n\nXīwàng zhèxiē jiànyì néng wèi huódòng tígōng bāngzhù! Rúguǒ yǒu xūyào qīngnián zhìgōng xiézhù xuāndǎo, wǒ fēicháng lèyì bàomíng cānjiā. Zhù shèqū huódòng yuánmǎn chénggōng!\n\nShèqū jūmín Lín Fāng jìngshàng"
+  }
+];
     // __DEFAULT_BANK_END__
 
     // =========================================================================
@@ -3385,5 +3185,6 @@ Shèqū jūmín Lín Fāng jìngshàng`
     </div>
   </div>
 
-</body>
-</html>
+
+
+</body></html>
