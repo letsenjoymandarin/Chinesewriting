@@ -802,8 +802,8 @@
 
         <!-- AI Evaluation & Submission Actions -->
         <div class="action-row">
-          <button type="button" class="btn btn-accent" id="btn-ai-score" onclick="runAiEvaluation()">✨ <span id="ui-btn-ai">AI 智能評分</span></button>
-          <button type="button" class="btn" id="btn-copy-prompt" onclick="copyAiPrompt()">📋 <span id="ui-btn-copy-prompt">複製 AI 評分 Prompt</span></button>
+          <button type="button" class="btn btn-accent" id="btn-ai-score" onclick="runAiEvaluation()">✨ <span id="ui-btn-ai">AI 抓錯字與建議</span></button>
+          <button type="button" class="btn" id="btn-copy-prompt" onclick="copyAiPrompt()">📋 <span id="ui-btn-copy-prompt">複製 AI 抓錯字／建議 Prompt</span></button>
           <a class="btn btn-moss" id="btn-email-teacher" href="mailto:letsenjoymndarin@gmail.com" onclick="prepareTeacherEmail()">✉️ <span id="ui-btn-email-teacher">直接寄給老師</span></a>
           <button type="button" class="btn" id="btn-download-txt" onclick="downloadDraftTxt()">💾 <span id="ui-btn-download">下載作答草稿 (.txt)</span></button>
           <button type="button" class="btn" id="btn-copy-essay" onclick="copyStudentEssay()">📋 <span id="ui-btn-copy-essay">複製全文</span></button>
@@ -811,31 +811,22 @@
 
         <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
 
-        <!-- AI 8-Point Diagnostic Report -->
+        <!-- AI Typo Check & Writing Suggestions Report -->
         <div class="ai-report" id="ai-report">
           <div class="section-head">
-            <h3 style="margin:0; font-size: 1.05rem;" id="ui-ai-report-title">CED 8 分制智能診斷報告</h3>
-            <span class="meta-tag" id="ai-level-badge">評估完成</span>
+            <h3 style="margin:0; font-size: 1.05rem;" id="ui-ai-report-title">AI 抓錯字與寫作建議</h3>
+            <span class="meta-tag" id="ai-level-badge">檢查完成</span>
           </div>
-          <div class="score-kpi-grid">
-            <div class="score-tile total">
-              <span class="tile-label" id="ui-score-total-label">總分 (Total)</span>
-              <span class="tile-val" id="score-total">0 / 8</span>
+          <div style="display:grid; gap:var(--space-sm);">
+            <div style="background:var(--surface-paper); border:var(--rule-linen); border-radius:var(--rounded); padding:var(--space-sm) var(--space-md);">
+              <div style="font-weight:600; font-size:0.9rem; margin-bottom:6px; color:var(--tertiary);" id="ui-ai-typo-heading">🔍 AI 抓錯字與標點檢查</div>
+              <ul class="diag-list" id="ai-typo-list" style="margin:0;"></ul>
             </div>
-            <div class="score-tile">
-              <span class="tile-label" id="ui-score-a-label">Row A 內容發展</span>
-              <span class="tile-val" id="score-row-a">0 / 3</span>
-            </div>
-            <div class="score-tile">
-              <span class="tile-label" id="ui-score-b-label">Row B 組織架構</span>
-              <span class="tile-val" id="score-row-b">0 / 2</span>
-            </div>
-            <div class="score-tile">
-              <span class="tile-label" id="ui-score-c-label">Row C 語言控制</span>
-              <span class="tile-val" id="score-row-c">0 / 3</span>
+            <div style="background:var(--surface-paper); border:var(--rule-linen); border-radius:var(--rounded); padding:var(--space-sm) var(--space-md);">
+              <div style="font-weight:600; font-size:0.9rem; margin-bottom:6px; color:var(--secondary);" id="ui-ai-suggest-heading">💡 AI 寫作修改建議</div>
+              <ul class="diag-list" id="ai-suggest-list" style="margin:0;"></ul>
             </div>
           </div>
-          <ul class="diag-list" id="ai-diag-list"></ul>
         </div>
       </section>
     </main>
@@ -886,6 +877,7 @@
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
           <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
             <button type="button" class="btn btn-sm btn-primary" onclick="startNewPrompt()" id="ui-btn-new-prompt">＋ 新增題目</button>
+            <button type="button" class="btn btn-sm btn-moss" onclick="exportPackedHtml()" id="ui-btn-export-html">🚀 匯出最新版 index.html</button>
             <button type="button" class="btn btn-sm" onclick="exportBankJson()" id="ui-btn-export-json">📤 匯出題庫 (JSON)</button>
             <label class="btn btn-sm" for="import-json-file" style="margin:0;">📥 <span id="ui-btn-import-json">匯入題庫 (JSON)</span></label>
             <input type="file" id="import-json-file" accept=".json" class="hidden" onchange="importBankJson(this)">
@@ -893,6 +885,9 @@
           <button type="button" class="btn btn-sm" onclick="resetBankDefault(this)" id="ui-btn-reset-bank">↺ 恢復預設題庫</button>
         </div>
 
+        <div style="font-size:0.84rem; color:var(--on-surface-variant); background:var(--surface-container-low); border-left:3px solid var(--secondary); padding:8px 12px; border-radius:var(--rounded);" id="ui-admin-publish-tip">
+          💡 <strong>同步給全班學生：</strong>在下方新增、修改或刪除題目後，點擊上方「🚀 匯出最新版 index.html」，再將下載的檔案覆蓋上傳至 GitHub，所有學生就會看到最新題庫！
+        </div>
         <div class="status-toast" id="admin-toast"></div>
 
         <!-- Existing Question List -->
@@ -1810,6 +1805,11 @@
     // =========================================================================
     // 3. Built-In Question Bank (5 Story Narration + 5 Email Response)
     // =========================================================================
+    // __BANK_BUILD_ID_START__
+    const BANK_BUILD_ID = 'build-20261206-v5';
+    // __BANK_BUILD_ID_END__
+
+    // __DEFAULT_BANK_START__
     const DEFAULT_BANK = [
       // --- 5 STORY NARRATION SETS ---
       {
@@ -2141,6 +2141,8 @@ Shèqū jūmín Lín Fāng jìngshàng`
       }
     ];
 
+    // __DEFAULT_BANK_END__
+
     // =========================================================================
     // 4. UI Dictionary & Official CED 8-Point Rubric Data
     // =========================================================================
@@ -2175,12 +2177,12 @@ Shèqū jūmín Lín Fāng jìngshàng`
       charUnit: '字',
       labelTextarea: '請在此輸入中文作答（支援繁簡中文輸入法）',
       placeholderTextarea: '開始書寫你的故事或回信…',
-      btnAi: 'AI 智能評分',
-      btnCopyPrompt: '複製 AI 評分 Prompt',
+      btnAi: 'AI 抓錯字與建議',
+      btnCopyPrompt: '複製 AI 抓錯字／建議 Prompt',
       btnEmailTeacher: '直接寄給老師',
       btnDownload: '下載作答草稿 (.txt)',
       btnCopyEssay: '複製全文',
-      aiReportTitle: 'CED 8 分制智能診斷報告',
+      aiReportTitle: 'AI 抓錯字與寫作建議',
       scoreTotalLabel: '總分 (Total)',
       scoreALabel: 'Row A 內容發展',
       scoreBLabel: 'Row B 組織架構',
@@ -2194,7 +2196,11 @@ Shèqū jūmín Lín Fāng jìngshàng`
       btnAdminLogin: '密碼登入',
       btnAdminQuick: '直接進入管理模式',
       btnNewPrompt: '＋ 新增題目',
+      btnExportHtml: '🚀 匯出最新版 index.html',
       btnExportJson: '📤 匯出題庫 (JSON)',
+      aiTypoHeading: '🔍 AI 抓錯字與標點檢查',
+      aiSuggestHeading: '💡 AI 寫作修改建議',
+      adminPublishTip: '💡 同步給全班學生：在下方新增、修改或刪除題目後，點擊上方「🚀 匯出最新版 index.html」，再將下載的檔案覆蓋上傳至 GitHub，所有學生就會看到最新題庫！',
       btnImportJson: '匯入題庫 (JSON)',
       btnResetBank: '↺ 恢復預設題庫',
       thType: '題型',
@@ -2272,6 +2278,7 @@ Shèqū jūmín Lín Fāng jìngshàng`
     async function persistState() {
       try {
         localStorage.setItem('ap_chinese_writing_state', JSON.stringify({
+          bankBuildId: BANK_BUILD_ID,
           script: appState.script,
           taskMode: appState.taskMode,
           currentPromptId: appState.currentPromptId,
@@ -2361,10 +2368,8 @@ Shèqū jūmín Lín Fāng jìngshàng`
         'ui-btn-download': UI_STRINGS.btnDownload,
         'ui-btn-copy-essay': UI_STRINGS.btnCopyEssay,
         'ui-ai-report-title': UI_STRINGS.aiReportTitle,
-        'ui-score-total-label': UI_STRINGS.scoreTotalLabel,
-        'ui-score-a-label': UI_STRINGS.scoreALabel,
-        'ui-score-b-label': UI_STRINGS.scoreBLabel,
-        'ui-score-c-label': UI_STRINGS.scoreCLabel,
+        'ui-ai-typo-heading': UI_STRINGS.aiTypoHeading,
+        'ui-ai-suggest-heading': UI_STRINGS.aiSuggestHeading,
         'ui-rubric-modal-title': UI_STRINGS.rubricModalTitle,
         'ui-rubric-intro': UI_STRINGS.rubricIntro,
         'ui-btn-close-rubric': UI_STRINGS.close,
@@ -2375,7 +2380,9 @@ Shèqū jūmín Lín Fāng jìngshàng`
         'ui-btn-admin-login': UI_STRINGS.btnAdminLogin,
         'ui-btn-admin-quick': UI_STRINGS.btnAdminQuick,
         'ui-btn-new-prompt': UI_STRINGS.btnNewPrompt,
+        'ui-btn-export-html': UI_STRINGS.btnExportHtml,
         'ui-btn-export-json': UI_STRINGS.btnExportJson,
+        'ui-admin-publish-tip': UI_STRINGS.adminPublishTip,
         'ui-btn-import-json': UI_STRINGS.btnImportJson,
         'ui-btn-reset-bank': UI_STRINGS.btnResetBank,
         'ui-th-type': UI_STRINGS.thType,
@@ -2684,7 +2691,7 @@ Shèqū jūmín Lín Fāng jìngshàng`
     }
 
     // =========================================================================
-    // 8. College Board 8-Point CED AI Diagnostic Scorer & Prompt Builder
+    // 8. AI Typo Checker & Writing Suggestions (No Scoring)
     // =========================================================================
     function runAiEvaluation() {
       const textarea = document.getElementById('student-textarea');
@@ -2693,87 +2700,131 @@ Shèqū jūmín Lín Fāng jìngshàng`
       const text = textarea.value.trim();
       const chars = countChineseChars(text);
       const reportEl = document.getElementById('ai-report');
-      const listEl = document.getElementById('ai-diag-list');
+      const typoListEl = document.getElementById('ai-typo-list');
+      const suggestListEl = document.getElementById('ai-suggest-list');
 
       if (chars < 15) {
-        showToast('作答字數過少（少於 15 個中文字），請先完成寫作再進行評分。', true);
+        showToast('作答字數過少（少於 15 個中文字），請先完成寫作再進行檢查。', true);
         return;
       }
 
+      const typos = [];
+      const suggestions = [];
+
+      // 8.1 Common Chinese Typos / Confused Characters Check
+      const typoRules = [
+        { wrong: '再接再歷', right: '再接再厲', note: '「厲」意為勉勵、振作，非經歷的「歷」。' },
+        { wrong: '再接再勵', right: '再接再厲', note: '成語正確寫法為「再接再厲」。' },
+        { wrong: '迫不急待', right: '迫不及待', note: '「及」意為來得及，非急迫的「急」。' },
+        { wrong: '一如既望', right: '一如既往', note: '「往」意為過去、從前，非希望的「望」。' },
+        { wrong: '莫明其妙', right: '莫名其妙', note: '「名」意為說出，非明白的「明」。' },
+        { wrong: '美不盛收', right: '美不勝收', note: '「勝」意為盡，非茂盛的「盛」。' },
+        { wrong: '按步就班', right: '按部就班', note: '「部」指門類、次序，非腳步的「步」。' },
+        { wrong: '穿流不息', right: '川流不息', note: '「川」指河流，比喻人車像河水一樣不斷流動。' },
+        { wrong: '走頭無路', right: '走投無路', note: '「投」意為投奔，非頭部的「頭」。' },
+        { wrong: '以身做則', right: '以身作則', note: '正確寫法為「以身作則」。' },
+        { wrong: '一舉兩德', right: '一舉兩得', note: '「得」意為收穫，非道德的「德」。' },
+        { wrong: '以經', right: '已經', note: '時間副詞應為「已經」。' },
+        { wrong: '因該', right: '應該', note: '應為「應該」，非原因的「因」。' },
+        { wrong: '做業', right: '作業', note: '學校功課應為「作業」。' },
+        { wrong: '在見', right: '再見', note: '道別應為「再見」。' },
+        { wrong: '覺的', right: '覺得', note: '「覺得」的「得」不可寫成「的」。' },
+        { wrong: '知到', right: '知道', note: '「知道」的「道」不可寫成「到」。' },
+        { wrong: '辦發', right: '辦法', note: '應為「辦法」。' },
+        { wrong: '問提', right: '問題', note: '「題」不可寫成「提」。' },
+        { wrong: '非長', right: '非常', note: '程度副詞應為「非常」。' },
+        { wrong: '喜換', right: '喜歡', note: '應為「喜歡」。' },
+        { wrong: '朋有', right: '朋友', note: '應為「朋友」。' },
+        { wrong: '準被', right: '準備', note: '應為「準備」。' },
+        { wrong: '時後', right: '時候', note: '「時候」的「候」不可寫成「後」。' },
+        { wrong: '因味', right: '因為', note: '連接詞應為「因為」。' },
+        { wrong: '雖燃', right: '雖然', note: '連接詞應為「雖然」。' },
+        { wrong: '中於', right: '終於', note: '副詞應為「終於」。' },
+        { wrong: '寫的很好', right: '寫得很好', note: '動詞後接程度補語時，應用「得」（寫得很好）。' },
+        { wrong: '說的很好', right: '說得很好', note: '動詞後接程度補語時，應用「得」（說得很好）。' },
+        { wrong: '跑的很快', right: '跑得很快', note: '動詞後接程度補語時，應用「得」（跑得很快）。' },
+        { wrong: '高興的說', right: '高興地說', note: '形容詞修飾動詞時，建議用「地」（高興地說）。' },
+        { wrong: '開心的說', right: '開心地說', note: '形容詞修飾動詞時，建議用「地」（開心地說）。' },
+        { wrong: '慢慢的走', right: '慢慢地走', note: '副詞性修飾語接動詞時，建議用「地」（慢慢地走）。' }
+      ];
+
+      typoRules.forEach(rule => {
+        const wrongTc = rule.wrong;
+        const wrongSc = convertText(rule.wrong, 'sc');
+        if (text.includes(wrongTc) || (wrongSc !== wrongTc && text.includes(wrongSc))) {
+          const dispWrong = appState.script === 'sc' ? wrongSc : wrongTc;
+          const dispRight = t(rule.right);
+          typos.push(`疑似錯別字「<strong>${dispWrong}</strong>」→ 建議改為「<strong>${dispRight}</strong>」（${t(rule.note)}）`);
+        }
+      });
+
+      // Check repeated punctuation or duplicated chars
+      if (/[，。！？、；：]{2,}/.test(text)) {
+        typos.push('標點重複：偵測到連續重複的標點符號（如「，，」或「。。」），請檢查並刪去多餘標點。');
+      }
+      if (/[,?!;:]/.test(text)) {
+        typos.push('標點格式：文中夾雜了英文半形標點（如 , ? ! : ），建議統一改用中文全形標點（，？！：）。');
+      }
+      if (text.length > 20 && !/[。！？!?]$/.test(text)) {
+        typos.push('句尾標點：文章結尾處缺少句號「。」或感嘆號，請記得補上完整結尾標點。');
+      }
+
+      if (typos.length === 0) {
+        typos.push('初步未偵測到常見錯別字或誤用標點！若想針對上下文語意做更深入的「病句與用詞精修」，可點擊下方「📋 複製 AI 抓錯字／建議 Prompt」貼至外部 AI 工具檢查。');
+      }
+
+      // 8.2 Writing Suggestions (No Scoring)
       const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0);
       const connectors = ['首先', '其次', '然後', '接著', '最後', '終於', '因此', '所以', '因為', '雖然', '但是', '不過', '然而', '不僅', '而且', '此外', '另外', '除了', '幸好', '突然', '總而言之', '由此可見'];
       const usedConnectors = connectors.filter(c => text.includes(c) || text.includes(convertText(c, 'sc')));
 
       const idioms = ['手足無措', '煥然一新', '人山人海', '事半功倍', '失而復得', '心急如焚', '讚嘆不已', '雙管齊下', '寓教於樂', '受益匪淺', '一塵不染', '合不攏嘴', '助人為樂', '微不足道', '不知所措', '持之以恆', '總而言之', '一舉兩得'];
       const usedIdioms = idioms.filter(id => text.includes(id) || text.includes(convertText(id, 'sc')));
-
-      const hasPunct = /[，。！？、；：「」]/.test(text);
       const sentences = text.split(/[。！？!?]+/).filter(s => s.trim().length > 3);
 
-      let rowA = 1, rowB = 1, rowC = 1;
-      const notes = [];
-
       if (prompt.type === 'story') {
-        if (chars >= 200 && paragraphs.length >= 3) rowA = 3;
-        else if (chars >= 110) rowA = 2;
-        else rowA = 1;
-
-        if (rowA === 3) notes.push(`Row A（${rowA}/3）：篇幅充實（${chars} 字，${paragraphs.length} 段），完整推展故事開端、衝突、轉折與結局。`);
-        else if (rowA === 2) notes.push(`Row A（${rowA}/3）：故事具基本脈絡（${chars} 字），建議擴充人物情感反應與細節描寫至 200–300+ 字以涵蓋四格情節。`);
-        else notes.push(`Row A（${rowA}/3）：目前僅 ${chars} 字，建議依序為四格圖補充時間、人物行為與結局反思。`);
+        if (chars < 180) {
+          suggestions.push(`篇幅建議：目前字數為 ${chars} 字，建議擴充至 200–300 字左右，讓四張圖片的細節（時間、地點、人物動作與心情轉折）更飽滿。`);
+        } else {
+          suggestions.push(`篇幅充實：目前已完成 ${chars} 字，建議再次對照四格圖片順序，確認開頭、發展、轉折與結尾都有明確交代。`);
+        }
+        if (paragraphs.length < 3) {
+          suggestions.push('段落建議：建議依故事情節分成 3 至 4 個自然段（起因、經過、轉折、結局），版面與敘事脈絡會更清晰。');
+        }
       } else {
         const hasGreeting = /您好|你好|敬愛|尊敬|親愛|校長|老師|主任/.test(text);
         const hasClosing = /敬上|祝好|祝|健康|順利|安好|學生/.test(text);
-        const addressesTwo = paragraphs.length >= 3 || /首先|第一|其次|第二|另外|此外|至於/.test(text);
-
-        if (chars >= 150 && addressesTwo && hasGreeting) rowA = 3;
-        else if (chars >= 90 && (addressesTwo || hasGreeting)) rowA = 2;
-        else rowA = 1;
-
-        if (rowA === 3) notes.push(`Row A（${rowA}/3）：清楚回應來信兩項核心提問並附原因或舉例（${chars} 字），符合高分訊息發展標準。`);
-        else notes.push(`Row A（${rowA}/3）：目前 ${chars} 字，請確認已逐一回應來信中的兩個問題，並為每個論點補充具體原因或例子。`);
-
         if (!hasGreeting || !hasClosing) {
-          notes.push('書信格式提醒：建議補齊開頭稱呼問候（如「尊敬的…：您好！」）與結尾祝頌語／署名（如「祝好」「學生…敬上」）。');
+          suggestions.push('書信格式建議：請確認已寫上開頭稱呼與問候（如「尊敬的…：您好！」），並在信末加上祝頌語與署名（如「祝好」「學生…敬上」）。');
+        }
+        if (chars < 140) {
+          suggestions.push(`篇幅建議：目前字數為 ${chars} 字，建議擴充至 150–250 字，並確保來信中的兩個問題都有舉例或說明理由。`);
+        } else {
+          suggestions.push(`內容完整性：字數已達 ${chars} 字，請逐一核對來信提出的每個問題是否都已完整回覆並保持禮貌語氣。`);
         }
       }
 
-      if (usedConnectors.length >= 4 && paragraphs.length >= 3) rowB = 2;
-      else if (usedConnectors.length >= 2 || paragraphs.length >= 2) rowB = 1;
-      else rowB = 0;
-
-      if (rowB === 2) {
-        notes.push(`Row B（${rowB}/2）：段落分明，靈活運用「${usedConnectors.slice(0, 5).join('、')}」等銜接詞，行文流暢。`);
+      if (usedConnectors.length < 3) {
+        suggestions.push('銜接詞建議：可適度加入「首先、接著、此外、然而、因此、總而言之」等過渡詞，提升文章連貫度。');
       } else {
-        notes.push(`Row B（${rowB}/2）：建議分段（至少 3 段）並多使用「首先、其次、此外、因此、然而」等轉折與連接詞提升組織分數。`);
+        suggestions.push(`銜接流暢：文中已自然運用「${usedConnectors.slice(0, 4).join('、')}」等連接詞，行文結構良好。`);
       }
 
-      if (chars >= 180 && hasPunct && sentences.length >= 6 && (usedIdioms.length >= 1 || usedConnectors.length >= 4)) {
-        rowC = 3;
-      } else if (chars >= 90 && hasPunct && sentences.length >= 3) {
-        rowC = 2;
+      if (usedIdioms.length === 0) {
+        suggestions.push('詞彙亮點建議：可嘗試在適當情境加入 1 至 2 個四字成語（如：心急如焚、失而復得、事半功倍、受益匪淺）或複合句型（如「不僅…而且…」），讓語言更生動。');
       } else {
-        rowC = 1;
+        suggestions.push(`詞彙運用佳：已成功運用成語（${usedIdioms.join('、')}），表達生動有層次（共 ${sentences.length} 個完整句子）。`);
       }
-
-      if (rowC === 3) {
-        notes.push(`Row C（${rowC}/3）：句式富變化（${sentences.length} 句），標點規範，詞彙與文化表達豐富${usedIdioms.length ? `（含成語如：${usedIdioms.join('、')}）` : ''}。`);
-      } else {
-        notes.push(`Row C（${rowC}/3）：建議混合長短複合句（如「雖然…但是…」、「不僅…而且…」）並恰當使用中文全形標點與文化成語。`);
-      }
-
-      const total = rowA + rowB + rowC;
-      document.getElementById('score-total').textContent = `${total} / 8`;
-      document.getElementById('score-row-a').textContent = `${rowA} / 3`;
-      document.getElementById('score-row-b').textContent = `${rowB} / 2`;
-      document.getElementById('score-row-c').textContent = `${rowC} / 3`;
 
       const badge = document.getElementById('ai-level-badge');
       if (badge) {
-        badge.textContent = t(total >= 7 ? '卓越表現 (5 分水準)' : total >= 5 ? '良好水準 (3–4 分水準)' : '仍需加強');
+        badge.textContent = t(`檢查完成（共 ${chars} 字）`);
       }
-      if (listEl) {
-        listEl.innerHTML = notes.map(n => `<li>${t(n)}</li>`).join('');
+      if (typoListEl) {
+        typoListEl.innerHTML = typos.map(item => `<li>${t(item)}</li>`).join('');
+      }
+      if (suggestListEl) {
+        suggestListEl.innerHTML = suggestions.map(item => `<li>${t(item)}</li>`).join('');
       }
       if (reportEl) reportEl.classList.add('open');
     }
@@ -2787,9 +2838,9 @@ Shèqū jūmín Lín Fāng jìngshàng`
         ? `看圖說故事 (Story Narration) — 題目：${t(prompt.title)}`
         : `回覆電子信件 (Email Response) — 寄件人：${t(prompt.from)}｜主旨：${t(prompt.subject)}\n來信內文：\n${t(prompt.body)}`;
 
-      const aiPromptText = `請擔任 AP Chinese Language and Culture 閱卷教授，依據最新 College Board Fall 2026 CED 8 分制分析型評分規準（Row A 內容發展 0-3 分 + Row B 組織架構 0-2 分 + Row C 語言控制 0-3 分，滿分 8 分）批改以下學生作答：\n\n【題目資訊】\n${taskDesc}\n\n【學生作答】\n${essay}\n\n請提供：\n1. Row A / Row B / Row C 分項得分與總分（?/8）\n2. 具體優點與扣分原因（對照官方 Decision Rules）\n3. 語法、詞彙與文化禮儀（語體 Register）的逐句修改建議\n4. 潤飾後的滿分升級版範文。`;
+      const aiPromptText = `請擔任 AP Chinese 中文寫作指導老師，幫我檢查以下學生作文。\n請注意：不需要給予任何分數或評分等級，只需要提供「抓錯字」與「寫作建議」即可。\n\n【題目資訊】\n${taskDesc}\n\n【學生作答】\n${essay}\n\n請提供：\n1. 🔍 錯別字、病句與標點檢查（逐一列出原句錯誤處與正確寫法）\n2. 💡 內容與寫作建議（是否完整回應題目要求、結構過渡、詞彙成語與語氣潤飾建議）`;
 
-      copyToClipboard(aiPromptText, '已複製 AI 評分 Prompt，可貼至外部 AI 深入批改！');
+      copyToClipboard(aiPromptText, '已複製 AI 抓錯字／建議 Prompt，可貼至外部 AI 工具協助批改！');
     }
 
     // =========================================================================
@@ -3146,6 +3197,56 @@ Shèqū jūmín Lín Fāng jìngshàng`
       showAdminToast('題目已儲存並同步至學生練習介面！');
     }
 
+    function exportPackedHtml() {
+      if (!window.__CLEAN_HTML_SNAPSHOT__) {
+        showAdminToast('無法取得乾淨網頁範本，請重新整理頁面後再試。');
+        return;
+      }
+      let outHtml = window.__CLEAN_HTML_SNAPSHOT__;
+      const newBuildId = 'build-' + Date.now();
+
+      const bStart = outHtml.indexOf('// __BANK_BUILD_ID_START__');
+      const bEnd = outHtml.indexOf('// __BANK_BUILD_ID_END__');
+      if (bStart !== -1 && bEnd !== -1) {
+        outHtml = outHtml.slice(0, bStart) +
+          `// __BANK_BUILD_ID_START__\n    const BANK_BUILD_ID = '${newBuildId}';\n    ` +
+          outHtml.slice(bEnd);
+      }
+
+      const dStart = outHtml.indexOf('// __DEFAULT_BANK_START__');
+      const dEnd = outHtml.indexOf('// __DEFAULT_BANK_END__');
+      if (dStart !== -1 && dEnd !== -1) {
+        const safeJson = JSON.stringify(appState.prompts, null, 2).replace(/<\/script>/gi, '<\\/script>');
+        outHtml = outHtml.slice(0, dStart) +
+          `// __DEFAULT_BANK_START__\n    const DEFAULT_BANK = ${safeJson};\n    ` +
+          outHtml.slice(dEnd);
+      } else {
+        showAdminToast('找不到題庫區塊標記，匯出失敗。');
+        return;
+      }
+
+      const filename = 'index.html';
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: outHtml,
+          contentType: 'text/html',
+          encoding: 'UTF-8',
+          filename
+        });
+      } else {
+        const blob = new Blob([outHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+      showAdminToast('已成功匯出打包最新題庫的 index.html！請將它上傳覆蓋 GitHub 即可同步給全班學生。');
+    }
+
     function exportBankJson() {
       const jsonStr = JSON.stringify(appState.prompts, null, 2);
       const filename = `ap_chinese_question_bank.json`;
@@ -3233,7 +3334,7 @@ Shèqū jūmín Lín Fāng jìngshàng`
             if (saved.currentPromptId) appState.currentPromptId = saved.currentPromptId;
             if (typeof saved.studentName === 'string') appState.studentName = saved.studentName;
             if (saved.drafts && typeof saved.drafts === 'object') appState.drafts = saved.drafts;
-            if (Array.isArray(saved.prompts) && saved.prompts.length > 0) appState.prompts = saved.prompts;
+            if (saved.bankBuildId === BANK_BUILD_ID && Array.isArray(saved.prompts) && saved.prompts.length > 0) appState.prompts = saved.prompts;
             if (typeof saved.untimed === 'boolean') appState.untimed = saved.untimed;
           }
         }
@@ -3247,7 +3348,7 @@ Shèqū jūmín Lín Fāng jìngshàng`
             if (saved.currentPromptId) appState.currentPromptId = saved.currentPromptId;
             if (typeof saved.studentName === 'string') appState.studentName = saved.studentName;
             if (saved.drafts && typeof saved.drafts === 'object') appState.drafts = saved.drafts;
-            if (Array.isArray(saved.prompts) && saved.prompts.length > 0) appState.prompts = saved.prompts;
+            if (saved.bankBuildId === BANK_BUILD_ID && Array.isArray(saved.prompts) && saved.prompts.length > 0) appState.prompts = saved.prompts;
             if (typeof saved.untimed === 'boolean') appState.untimed = saved.untimed;
           }
         }
@@ -3267,7 +3368,10 @@ Shèqū jūmín Lín Fāng jìngshàng`
       }
     }
 
-    document.addEventListener('DOMContentLoaded', initApp);
+    document.addEventListener('DOMContentLoaded', function() {
+      window.__CLEAN_HTML_SNAPSHOT__ = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      initApp();
+    });
   </script>
 
   <!-- Image Zoom / Fullscreen Modal -->
